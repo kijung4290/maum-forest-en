@@ -101,14 +101,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <div className="flex items-center gap-2">
             <span className="text-2xl">{ANIMAL_SPECIES_META[person.species].emoji}</span>
             <div>
-              <h3 className="text-sm font-extrabold text-ac-ink">인물 & 캐릭터 설정</h3>
-              <p className="text-[11px] text-[#8C7A66]">수정 즉시 가계도·마을에 반영됩니다</p>
+              <h3 className="text-sm font-extrabold text-ac-ink">Person & Character</h3>
+              <p className="text-[11px] text-[#8C7A66]">Changes sync live to Genogram & Village</p>
             </div>
           </div>
           <button
             onClick={deletePerson}
             className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50"
-            title="인물 삭제"
+            title="Delete person"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -118,7 +118,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         <div className="space-y-2.5 bg-[#FAF4E8] p-3 rounded-xl border border-[#E8DBC2]">
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="text-[11px] font-bold text-[#7C6853]">이름</label>
+              <label className="text-[11px] font-bold text-[#7C6853]">Name</label>
               <input
                 value={person.name}
                 onChange={(e) => updatePerson({ name: e.target.value })}
@@ -126,11 +126,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               />
             </div>
             <div>
-              <label className="text-[11px] font-bold text-[#7C6853]">역할/관계</label>
+              <label className="text-[11px] font-bold text-[#7C6853]">Role / Relation</label>
               <input
                 value={person.role}
                 onChange={(e) => updatePerson({ role: e.target.value })}
-                placeholder="예: 본인(CT), 모, 외조모"
+                placeholder="e.g. Self (CT), Mother, Grandma"
                 className="w-full mt-0.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[#DCCBA9] bg-white"
               />
             </div>
@@ -138,19 +138,19 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="text-[11px] font-bold text-[#7C6853]">성별 (기호)</label>
+              <label className="text-[11px] font-bold text-[#7C6853]">Gender (Symbol)</label>
               <select
                 value={person.gender}
                 onChange={(e) => updatePerson({ gender: e.target.value as Gender })}
                 className="w-full mt-0.5 px-2 py-1.5 text-xs font-semibold rounded-lg border border-[#DCCBA9] bg-white"
               >
-                <option value="male">□ 남성</option>
-                <option value="female">○ 여성</option>
-                <option value="other">◇ 기타/미상</option>
+                <option value="male">□ Male</option>
+                <option value="female">○ Female</option>
+                <option value="other">◇ Other / Unknown</option>
               </select>
             </div>
             <div>
-              <label className="text-[11px] font-bold text-[#7C6853]">나이</label>
+              <label className="text-[11px] font-bold text-[#7C6853]">Age</label>
               <input
                 type="number"
                 value={person.age ?? ''}
@@ -170,7 +170,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 onChange={(e) => updatePerson({ isClient: e.target.checked })}
                 className="accent-[#E07A2F] w-3.5 h-3.5"
               />
-              클라이언트(CT)
+              Client (CT)
             </label>
             <label className="flex items-center gap-1.5 text-xs font-bold text-ac-ink cursor-pointer">
               <input
@@ -179,7 +179,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 onChange={(e) => updatePerson({ livesInHousehold: e.target.checked })}
                 className="accent-[#58B970] w-3.5 h-3.5"
               />
-              동거가구
+              Household
             </label>
             <label className="flex items-center gap-1.5 text-xs font-bold text-ac-ink cursor-pointer">
               <input
@@ -188,17 +188,17 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 onChange={(e) => updatePerson({ isDeceased: e.target.checked })}
                 className="accent-stone-600 w-3.5 h-3.5"
               />
-              사망(✕)
+              Deceased (✕)
             </label>
           </div>
 
           {person.isDeceased && (
             <div>
-              <label className="text-[11px] font-bold text-[#7C6853]">사망 연도 (선택)</label>
+              <label className="text-[11px] font-bold text-[#7C6853]">Year of Passing (optional)</label>
               <input
                 value={person.deathYear || ''}
                 onChange={(e) => updatePerson({ deathYear: e.target.value })}
-                placeholder="예: 2021"
+                placeholder="e.g. 2021"
                 className="w-full mt-0.5 px-2.5 py-1 text-xs rounded-lg border border-[#DCCBA9] bg-white"
               />
             </div>
@@ -210,7 +210,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#2F6F41]">
               <Sparkles className="w-3.5 h-3.5" />
-              3D 캐릭터 꾸미기
+              3D Clay Avatar
             </div>
             <span className="text-[10px] font-bold text-[#488C5B] bg-white px-2 py-0.5 rounded-full border border-[#CBE7D0]">
               {ANIMAL_SPECIES_META[person.species].label}
@@ -228,9 +228,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   className="w-16 h-16 rounded-2xl bg-[#E8F6FA] border-2 border-white shadow-ac-sm object-contain shrink-0"
                 />
                 <div className="text-[11px] leading-snug text-[#496F53]">
-                  <div className="font-extrabold text-[#2B5838]">{person.name} 3D 아바타</div>
+                  <div className="font-extrabold text-[#2B5838]">{person.name}’s 3D Avatar</div>
                   <p className="mt-0.5 text-[10px] text-[#5B7D64]">
-                    관계 마을·가계도 뱃지·움직이는 내보내기에 동일하게 반영됩니다.
+                    Synced across the 3D village, genogram badges, and animated exports.
                   </p>
                 </div>
               </div>
@@ -262,7 +262,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           </div>
 
           <div>
-            <label className="text-[11px] font-bold text-[#496F53]">옷 색상</label>
+            <label className="text-[11px] font-bold text-[#496F53]">Outfit Color</label>
             <div className="flex flex-wrap gap-1.5 mt-1">
               {SHIRT_PALETTE.map((col) => (
                 <button
@@ -283,12 +283,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <div className="flex items-center justify-between">
             <span className="flex items-center gap-1 text-xs font-extrabold text-[#6E4F32]">
               <Heart className="w-3.5 h-3.5 text-ac-coral" />
-              정서적 관계 ({myEmotionalLinks.length})
+              Emotional Ties ({myEmotionalLinks.length})
             </span>
           </div>
 
           {myEmotionalLinks.length === 0 ? (
-            <p className="text-[11px] text-[#9A8875]">연결된 정서적 관계가 없습니다.</p>
+            <p className="text-[11px] text-[#9A8875]">No emotional relationships linked yet.</p>
           ) : (
             <div className="space-y-1.5">
               {myEmotionalLinks.map((link) => {
@@ -358,7 +358,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   e.target.value = '';
                 }}
               >
-                <option value="">+ 다른 가족원과 관계 추가...</option>
+                <option value="">+ Add relationship with family member...</option>
                 {caseData.people
                   .filter(
                     (p) =>
@@ -378,7 +378,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* Custom Character Dialogues */}
         <div className="bg-[#FAF4E8] p-3 rounded-xl border border-[#E8DBC2]">
           <label className="text-[11px] font-bold text-[#7C6853]">
-            💬 캐릭터 대사 (한 줄에 하나씩 · 관계 마을·가계도에 표시)
+            💬 Character Dialogues (one per line · shown in Village & Genogram)
           </label>
           <textarea
             rows={3}
@@ -391,19 +391,19 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   .filter((s) => s.length > 0),
               })
             }
-            placeholder="예: 할머니 무릎 아프신데 무리하지 마세요 ♥&#10;오늘 복지관 미술교실 너무 재밌었어요!"
+            placeholder="e.g. Grandma, let me help with the dishes! ♥&#10;Art club at the welfare center was so fun!"
             className="w-full mt-1 px-2.5 py-2 text-xs rounded-xl border border-[#DCCBA9] bg-white resize-none"
           />
         </div>
 
         {/* Case Notes */}
         <div>
-          <label className="text-[11px] font-bold text-[#7C6853]">인물 특이사항 / 사례 메모</label>
+          <label className="text-[11px] font-bold text-[#7C6853]">Clinical Notes / Observations</label>
           <textarea
             rows={3}
             value={person.notes}
             onChange={(e) => updatePerson({ notes: e.target.value })}
-            placeholder="건강상태, 욕구, 강점, 돌봄 상황 등을 기록하세요..."
+            placeholder="Record health status, strengths, caregiving needs, and context..."
             className="w-full mt-1 px-2.5 py-2 text-xs rounded-xl border border-[#DCCBA9] bg-white resize-none"
           />
         </div>
@@ -430,7 +430,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     return (
       <div className="p-4 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-extrabold text-ac-ink">정서적 관계선 편집</h3>
+          <h3 className="text-sm font-extrabold text-ac-ink">Edit Emotional Link</h3>
           <button
             onClick={() => {
               onChangeCase((prev) => ({
@@ -450,7 +450,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-[#7C6853]">관계 유형</label>
+          <label className="text-[11px] font-bold text-[#7C6853]">Relationship Type</label>
           <div className="grid grid-cols-1 gap-1.5 mt-1.5">
             {(Object.keys(EMOTIONAL_RELATION_META) as EmotionalRelationType[]).map((type) => {
               const meta = EMOTIONAL_RELATION_META[type];
@@ -476,11 +476,11 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-[#7C6853]">관계 설명 라벨</label>
+          <label className="text-[11px] font-bold text-[#7C6853]">Relationship Label</label>
           <input
             value={link.label || ''}
             onChange={(e) => updateLink({ label: e.target.value })}
-            placeholder="예: 주 양육자, 경제적 갈등"
+            placeholder="e.g. Primary Caregiver, Financial Conflict"
             className="w-full mt-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[#DCCBA9] bg-white"
           />
         </div>
@@ -504,7 +504,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       <div className="p-4 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-extrabold text-ac-ink">
-            {link.type === 'partner' ? '부부/동거 관계선' : '부모-자녀 연결선'}
+            {link.type === 'partner' ? 'Partner / Union Line' : 'Parent–Child Link'}
           </h3>
           <button
             onClick={() => {
@@ -525,7 +525,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {link.type === 'partner' && (
           <>
             <div>
-              <label className="text-[11px] font-bold text-[#7C6853]">혼인 상태</label>
+              <label className="text-[11px] font-bold text-[#7C6853]">Union Status</label>
               <select
                 value={link.partnerStatus || 'married'}
                 onChange={(e) => updateFamilyLink({ partnerStatus: e.target.value as PartnerStatus })}
@@ -539,7 +539,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </select>
             </div>
             <div>
-              <label className="text-[11px] font-bold text-[#7C6853]">연도 표기 (예: m.2010, d.2022)</label>
+              <label className="text-[11px] font-bold text-[#7C6853]">Year Label (e.g. m.2010, d.2022)</label>
               <input
                 value={link.yearLabel || ''}
                 onChange={(e) => updateFamilyLink({ yearLabel: e.target.value })}
@@ -572,8 +572,8 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <div className="flex items-center gap-2">
             <span className="text-2xl">{ECO_CATEGORY_META[sys.category].emoji}</span>
             <div>
-              <h3 className="text-sm font-extrabold text-ac-ink">외부 체계 설정</h3>
-              <p className="text-[11px] text-[#8C7A66]">생태도 & 마을 건물로 표시됩니다</p>
+              <h3 className="text-sm font-extrabold text-ac-ink">External System</h3>
+              <p className="text-[11px] text-[#8C7A66]">Displayed on Ecomap & as a Village Building</p>
             </div>
           </div>
           <button
@@ -593,7 +593,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
         <div className="space-y-2.5 bg-[#FAF4E8] p-3 rounded-xl border border-[#E8DBC2]">
           <div>
-            <label className="text-[11px] font-bold text-[#7C6853]">기관/체계명</label>
+            <label className="text-[11px] font-bold text-[#7C6853]">System / Agency Name</label>
             <input
               value={sys.name}
               onChange={(e) => updateSys({ name: e.target.value })}
@@ -601,7 +601,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             />
           </div>
           <div>
-            <label className="text-[11px] font-bold text-[#7C6853]">체계 유형</label>
+            <label className="text-[11px] font-bold text-[#7C6853]">Category</label>
             <select
               value={sys.category}
               onChange={(e) => updateSys({ category: e.target.value as EcoCategory })}
@@ -615,16 +615,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             </select>
           </div>
           <div>
-            <label className="text-[11px] font-bold text-[#7C6853]">담당자 / 연락처 메모</label>
+            <label className="text-[11px] font-bold text-[#7C6853]">Contact / Point Person</label>
             <input
               value={sys.contact || ''}
               onChange={(e) => updateSys({ contact: e.target.value })}
-              placeholder="예: 담당 복지사, 담임교사"
+              placeholder="e.g. Caseworker, Homeroom Teacher"
               className="w-full mt-0.5 px-2.5 py-1.5 text-xs rounded-lg border border-[#DCCBA9] bg-white"
             />
           </div>
           <div>
-            <label className="text-[11px] font-bold text-[#7C6853]">지원 내용 / 비고</label>
+            <label className="text-[11px] font-bold text-[#7C6853]">Support Details / Notes</label>
             <textarea
               rows={3}
               value={sys.notes}
@@ -637,7 +637,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         {/* Connected eco links */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold text-ac-ink">연결된 관계 ({myEcoLinks.length})</span>
+            <span className="text-xs font-extrabold text-ac-ink">Linked Ties ({myEcoLinks.length})</span>
             <button
               onClick={() => {
                 const newLink: EcoLink = {
@@ -646,22 +646,22 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   targetType: 'family',
                   relationType: 'strong',
                   energyFlow: 'to-family',
-                  label: '자원 연계',
+                  label: 'Resource Link',
                 };
                 onChangeCase((prev) => ({ ...prev, ecoLinks: [...prev.ecoLinks, newLink] }));
                 onSelect({ kind: 'ecoLink', id: newLink.id });
               }}
               className="text-[11px] font-bold text-ac-leaf hover:underline flex items-center gap-0.5"
             >
-              <Plus className="w-3 h-3" /> 가족 연결
+              <Plus className="w-3 h-3" /> Link to Family
             </button>
           </div>
 
           {myEcoLinks.map((l) => {
             const targetName =
               l.targetType === 'family'
-                ? '가족 전체'
-                : caseData.people.find((p) => p.id === l.personId)?.name || '인물';
+                ? 'Whole Family'
+                : caseData.people.find((p) => p.id === l.personId)?.name || 'Person';
             return (
               <div
                 key={l.id}
@@ -670,7 +670,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               >
                 <div>
                   <div className="font-bold text-ac-ink">
-                    {targetName} · {ECO_RELATION_META[l.relationType].label.split('·')[0]}
+                    {targetName} · {ECO_RELATION_META[l.relationType].label.split('·')[0].trim()}
                   </div>
                   <div className="text-[10px] text-[#8C7A66]">
                     {ENERGY_FLOW_META[l.energyFlow].arrow} {l.label || ENERGY_FLOW_META[l.energyFlow].label}
@@ -700,7 +700,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
     return (
       <div className="p-4 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-extrabold text-ac-ink">생태도 관계선 편집</h3>
+          <h3 className="text-sm font-extrabold text-ac-ink">Edit Ecomap Link</h3>
           <button
             onClick={() => {
               onChangeCase((prev) => ({
@@ -718,12 +718,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         <div className="text-xs font-bold bg-[#FAF4E8] p-3 rounded-xl border border-[#E6D7BD]">
           {sys?.name} ↔{' '}
           {link.targetType === 'family'
-            ? '가족 전체'
+            ? 'Whole Family'
             : caseData.people.find((p) => p.id === link.personId)?.name}
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-[#7C6853]">연결 대상</label>
+          <label className="text-[11px] font-bold text-[#7C6853]">Connected Target</label>
           <select
             value={link.targetType === 'family' ? 'family' : link.personId || 'family'}
             onChange={(e) => {
@@ -735,7 +735,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             }}
             className="w-full mt-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[#DCCBA9] bg-white"
           >
-            <option value="family">🏡 가족 전체 (동거가구)</option>
+            <option value="family">🏡 Whole Family (Household)</option>
             {caseData.people.map((p) => (
               <option key={p.id} value={p.id}>
                 {ANIMAL_SPECIES_META[p.species].emoji} {p.name} ({p.role})
@@ -745,7 +745,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-[#7C6853]">관계 성격</label>
+          <label className="text-[11px] font-bold text-[#7C6853]">Relationship Strength</label>
           <select
             value={link.relationType}
             onChange={(e) => updateEcoLink({ relationType: e.target.value as EcoRelationType })}
@@ -760,7 +760,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-[#7C6853]">에너지·자원 흐름 방향</label>
+          <label className="text-[11px] font-bold text-[#7C6853]">Resource / Energy Flow</label>
           <select
             value={link.energyFlow}
             onChange={(e) => updateEcoLink({ energyFlow: e.target.value as EnergyFlow })}
@@ -775,7 +775,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-[#7C6853]">관계 라벨</label>
+          <label className="text-[11px] font-bold text-[#7C6853]">Link Label</label>
           <input
             value={link.label || ''}
             onChange={(e) => updateEcoLink({ label: e.target.value })}
@@ -790,13 +790,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   return (
     <div className="p-4 space-y-4 overflow-y-auto h-full">
       <div>
-        <h3 className="text-sm font-extrabold text-ac-ink">사례 정보 요약</h3>
-        <p className="text-[11px] text-[#8C7A66]">인물이나 관계선, 건물을 클릭하면 상세 편집이 열립니다.</p>
+        <h3 className="text-sm font-extrabold text-ac-ink">Case Overview</h3>
+        <p className="text-[11px] text-[#8C7A66]">Click any person, line, or building to edit details.</p>
       </div>
 
       <div className="space-y-2 bg-[#FAF4E8] p-3 rounded-xl border border-[#E8DBC2]">
         <div>
-          <label className="text-[11px] font-bold text-[#7C6853]">사례명</label>
+          <label className="text-[11px] font-bold text-[#7C6853]">Case Title</label>
           <input
             value={caseData.title}
             onChange={(e) =>
@@ -811,7 +811,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         </div>
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="text-[11px] font-bold text-[#7C6853]">사례번호</label>
+            <label className="text-[11px] font-bold text-[#7C6853]">Case Number</label>
             <input
               value={caseData.caseNumber}
               onChange={(e) => onChangeCase((prev) => ({ ...prev, caseNumber: e.target.value }))}
@@ -819,7 +819,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             />
           </div>
           <div>
-            <label className="text-[11px] font-bold text-[#7C6853]">담당자</label>
+            <label className="text-[11px] font-bold text-[#7C6853]">Caseworker</label>
             <input
               value={caseData.workerName}
               onChange={(e) => onChangeCase((prev) => ({ ...prev, workerName: e.target.value }))}
@@ -828,7 +828,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           </div>
         </div>
         <div>
-          <label className="text-[11px] font-bold text-[#7C6853]">사례 개요 / 주요 욕구</label>
+          <label className="text-[11px] font-bold text-[#7C6853]">Case Summary / Key Needs</label>
           <textarea
             rows={4}
             value={caseData.summary}
@@ -842,7 +842,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       <div>
         <div className="flex items-center gap-1.5 text-xs font-extrabold text-ac-ink mb-2">
           <User className="w-3.5 h-3.5 text-ac-leaf" />
-          가족원 목록 ({caseData.people.length}명)
+          Family Members ({caseData.people.length})
         </div>
         <div className="space-y-1.5">
           {caseData.people.map((p) => (
@@ -855,7 +855,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 <span className="text-base">{ANIMAL_SPECIES_META[p.species].emoji}</span>
                 <div>
                   <div className="text-xs font-bold text-ac-ink">
-                    {p.name} {p.age !== undefined ? `(${p.age}세)` : ''}
+                    {p.name} {p.age !== undefined ? `(${p.age})` : ''}
                   </div>
                   <div className="text-[10px] text-[#8C7A66]">{p.role}</div>
                 </div>
@@ -868,7 +868,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 )}
                 {p.livesInHousehold && (
                   <span className="px-1.5 py-0.5 rounded-full bg-[#E9FBF0] text-[#286B3E] text-[10px] font-bold">
-                    동거
+                    Home
                   </span>
                 )}
               </div>
@@ -881,7 +881,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       <div>
         <div className="flex items-center gap-1.5 text-xs font-extrabold text-ac-ink mb-2">
           <Building2 className="w-3.5 h-3.5 text-amber-600" />
-          외부 자원 체계 ({caseData.ecoSystems.length}곳)
+          External Systems ({caseData.ecoSystems.length})
         </div>
         <div className="space-y-1.5">
           {caseData.ecoSystems.map((s) => (

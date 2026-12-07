@@ -36,20 +36,20 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
   const handleExportHtml = async () => {
     try {
-      setBusyLabel('앱과 동일한 3D 인터랙티브 HTML 생성 중...');
+      setBusyLabel('Building standalone 3D interactive HTML...');
       setProgress(35);
       await new Promise((r) => setTimeout(r, 30));
       const html = buildInteractiveAnimatedHtml(caseData, target);
       setProgress(85);
-      const ok = await saveHtmlExport(`${caseData.title}_움직이는가계도`, html);
+      const ok = await saveHtmlExport(`${caseData.title}_Interactive`, html);
       if (ok) {
         soundEngine.playHeart();
-        onToast('앱과 동일한 3D 움직이는 인터랙티브 HTML을 저장했습니다!');
+        onToast('Saved standalone 3D interactive HTML file!');
         onClose();
       }
     } catch (err) {
       console.error(err);
-      onToast('HTML 내보내기 중 오류가 발생했습니다.');
+      onToast('Failed to export HTML file.');
     } finally {
       setBusyLabel(null);
       setProgress(0);
@@ -60,8 +60,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
     try {
       setBusyLabel(
         target === 'village'
-          ? '3D 관계 마을 움직이는 GIF 녹화 중...'
-          : '움직이는 가계도 GIF 생성 중...'
+          ? 'Recording 3D Clay Village animated GIF...'
+          : 'Rendering animated Genogram GIF...'
       );
       setProgress(2);
 
@@ -72,16 +72,16 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         blob = await exportAnimatedGenogramGif(caseData, setProgress);
       }
 
-      const suffix = target === 'village' && canRecordVillage ? '3D마을_움직이는' : '가계도_움직이는';
-      const ok = await saveBlobExport(`${caseData.title}_${suffix}`, 'gif', blob, '움직이는 GIF 이미지');
+      const suffix = target === 'village' && canRecordVillage ? '3DVillage_Animated' : 'Genogram_Animated';
+      const ok = await saveBlobExport(`${caseData.title}_${suffix}`, 'gif', blob, 'Animated GIF Image');
       if (ok) {
         soundEngine.playHeart();
-        onToast('움직이는 GIF 파일을 저장했습니다! (PPT·카톡에 바로 넣을 수 있어요)');
+        onToast('Saved looping GIF! Ready to drop into slides or chats.');
         onClose();
       }
     } catch (err) {
       console.error(err);
-      onToast('GIF 생성 중 오류가 발생했습니다.');
+      onToast('Failed to generate GIF.');
     } finally {
       setBusyLabel(null);
       setProgress(0);
@@ -92,8 +92,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
     try {
       setBusyLabel(
         target === 'village'
-          ? '3D 관계 마을 HD 동영상(6초) 녹화 중...'
-          : '움직이는 가계도 HD 동영상(6초) 생성 중...'
+          ? 'Recording 3D Clay Village HD video (6s)...'
+          : 'Rendering animated Genogram HD video (6s)...'
       );
       setProgress(2);
 
@@ -104,16 +104,16 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         blob = await exportAnimatedGenogramWebm(caseData, setProgress, 6);
       }
 
-      const suffix = target === 'village' && canRecordVillage ? '3D마을_영상' : '가계도_움직이는영상';
-      const ok = await saveBlobExport(`${caseData.title}_${suffix}`, 'webm', blob, '움직이는 WebM 동영상');
+      const suffix = target === 'village' && canRecordVillage ? '3DVillage_Video' : 'Genogram_Video';
+      const ok = await saveBlobExport(`${caseData.title}_${suffix}`, 'webm', blob, 'Animated WebM Video');
       if (ok) {
         soundEngine.playHeart();
-        onToast('고화질 움직이는 동영상(.webm)을 저장했습니다!');
+        onToast('Saved HD animated video (.webm)!');
         onClose();
       }
     } catch (err) {
       console.error(err);
-      onToast('동영상 생성 중 오류가 발생했습니다.');
+      onToast('Failed to generate video.');
     } finally {
       setBusyLabel(null);
       setProgress(0);
@@ -130,9 +130,9 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-extrabold text-[#3E2F20]">움직이는 가계도 · 3D 마을 내보내기</h2>
+              <h2 className="text-sm font-extrabold text-[#3E2F20]">Animated Export · Genogram & 3D Village</h2>
               <p className="text-[11px] font-semibold text-[#8C7A66]">
-                내보낸 파일에서도 3D 캐릭터와 관계선이 살아 움직입니다
+                3D characters and relationship lines stay alive in your exported files
               </p>
             </div>
           </div>
@@ -149,7 +149,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         <div className="p-5 space-y-4">
           {/* Target selector for GIF / Video */}
           <div className="flex items-center justify-between gap-2 bg-[#FAF4E8] p-2.5 rounded-2xl border border-[#E8DBC2]">
-            <span className="text-xs font-extrabold text-[#5C4936] pl-1">GIF · 영상 녹화 대상</span>
+            <span className="text-xs font-extrabold text-[#5C4936] pl-1">GIF / Video Source</span>
             <div className="flex items-center gap-1 bg-white p-0.5 rounded-full border border-[#DECFA9] text-[11px] font-bold">
               <button
                 onClick={() => setTarget('genogram')}
@@ -160,15 +160,15 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                     : 'text-[#7C6853] hover:bg-[#FAF2E1]'
                 }`}
               >
-                📐 움직이는 가계도
+                📐 Animated Genogram
               </button>
               <button
                 onClick={() => canRecordVillage && setTarget('village')}
                 disabled={Boolean(busyLabel) || !canRecordVillage}
                 title={
                   canRecordVillage
-                    ? '현재 화면의 3D 관계 마을을 그대로 녹화합니다'
-                    : '3D 관계 마을 탭을 열었을 때 선택할 수 있습니다'
+                    ? 'Record the live 3D Clay Village view'
+                    : 'Switch to the 3D Clay Village tab first to record it'
                 }
                 className={`px-3 py-1 rounded-full transition-colors ${
                   target === 'village' && canRecordVillage
@@ -178,7 +178,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                       : 'text-stone-300 cursor-not-allowed'
                 }`}
               >
-                🌳 3D 관계 마을
+                🌳 3D Clay Village
               </button>
             </div>
           </div>
@@ -197,14 +197,14 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-extrabold text-[#225734]">
-                    움직이는 인터랙티브 HTML (.html)
+                    Interactive Offline HTML (.html)
                   </span>
                   <span className="px-1.5 py-0.5 rounded-full bg-[#368F4D] text-white text-[9.5px] font-extrabold">
-                    추천
+                    Recommended
                   </span>
                 </div>
                 <p className="text-[11px] text-[#496F53] mt-0.5 leading-snug">
-                  앱과 <strong>100% 동일한 실제 3D 지점토 관계 마을 · 움직이는 가계도 · 생태도</strong>가 파일 하나로 저장되어 오프라인 브라우저에서 그대로 작동합니다.
+                  Packages the <strong>exact same 3D paper-clay village, animated genogram, and ecomap</strong> into one self-contained offline file that opens in any browser.
                 </p>
               </div>
             </button>
@@ -220,10 +220,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-extrabold text-[#6E4910]">
-                  움직이는 GIF 이미지 (.gif)
+                  Looping Animated GIF (.gif)
                 </div>
                 <p className="text-[11px] text-[#856530] mt-0.5 leading-snug">
-                  파워포인트(PPT)·한글·블로그·카카오톡에 첨부하면 별도 재생 버튼 없이 자동으로 무한 반복 움직입니다.
+                  Drop directly into PowerPoint, Google Slides, Notion, or messaging apps for seamless auto-looping playback.
                 </p>
               </div>
             </button>
@@ -239,10 +239,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-xs font-extrabold text-[#2D4D73]">
-                  고화질 움직이는 동영상 (.webm · 6초)
+                  HD Animated Video (.webm · 6s)
                 </div>
                 <p className="text-[11px] text-[#66788E] mt-0.5 leading-snug">
-                  30fps 부드러운 움직임으로 사례회의 발표 자료나 영상 편집에 바로 활용할 수 있습니다.
+                  Smooth 30fps HD video ready for case conference presentations and video editing.
                 </p>
               </div>
             </button>

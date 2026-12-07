@@ -1,76 +1,74 @@
-# 🌿 마음숲 — 사례관리 가계도·생태도 & 움직이는 관계 마을
+# 🌿 Maum Forest (English Edition) — Genogram, Ecomap & Living 3D Clay Village
 
-사회복지 사례관리 실무자를 위한 **설치형 데스크톱 프로그램**입니다.
-표준 **가계도(Genogram)** 와 **생태도(Ecomap)** 작성·출력 기능은 물론, 작성한 가족·외부체계·관계 데이터를 바탕으로 **동물의 숲 감성의 캐릭터들이 직접 걸어 다니며 상호작용하는 살아있는 관계 마을**을 실시간으로 확인할 수 있습니다.
+**Maum Forest** is a local-first, offline desktop application for social work case management.
+Alongside standard **Genogram** and **Ecomap** charting and report export, Maum Forest turns your family members, external support systems, and emotional ties into a **living 3D paper-clay village** where expressive animal characters walk, greet, visit community agencies, and act out relationships in real time.
 
----
-
-## ✨ 주요 기능
-
-### 1. 📐 표준 가계도 (Genogram) & 움직이는 가계도 내보내기
-- 한국 사회복지 현장 표준 기호 지원: 남성(□), 여성(○), 기타(◇), 클라이언트 CT(이중선), 사망(✕), 나이 표기
-- 구조적 가족 관계: 결혼(실선), 동거/사실혼(점선), 별거(`/`), 이혼(`//`), 부모-자녀 직교 트리 연결, **동거가구 점선 경계선** 자동 생성
-- 정서적 관계선: 매우 친밀/융합(삼중선), 친밀(이중선), 보통(실선), 갈등/긴장(빨간 지그재그선), 소원/원거리(점선), 단절(`─||─`)
-- **3D 캐릭터 초상화 뱃지 & 실시간 움직임 미리보기**: 각 인물 노드에 실시간 렌더링된 3D 동물 캐릭터 초상화가 연동되며, 관계선 흐름(친밀 구슬·갈등 지그재그·동거가구 점선)을 켜고 끌 수 있음
-- **움직이는 가계도 내보내기**:
-  - **인터랙티브 HTML (`.html`)**: 오프라인 단독 파일로 열면 움직이는 가계도 + 3D 캐릭터 마을이 브라우저에서 살아 움직이고 클릭·드래그 상호작용까지 지원
-  - **움직이는 GIF (`.gif`)**: 파워포인트(PPT)·한글·블로그·카카오톡에 붙여넣으면 무한 반복 재생되는 움직이는 가계도 / 3D 마을 클립
-  - **고화질 동영상 (`.webm`)**: 30fps 부드러운 움직이는 가계도 / 3D 마을 영상 저장
-- 세대별 자동 정렬, 줌/팬, 표준 보고서용 캐릭터 뱃지 ON/OFF, 내장 범례 포함 **고화질 PNG / PDF 출력**
-
-### 2. 🌐 표준 생태도 (Ecomap)
-- 가계도에서 작성한 동거가구 가족원이 중앙 원형 체계에 자동 반영
-- 외부 환경·자원 체계(복지관, 병원/의료, 학교, 직장, 이웃, 종교/모임, 공적급여, 보호/사법기관 등) 자유 배치 및 원형 정렬
-- 관계 성격(강한 지지, 보통, 약함, 긴장/갈등, 단절) + **에너지/자원 흐름 화살표**(유입 `←`, 소모/투입 `→`, 상호 교류 `↔`)
-- 가족 전체 또는 특정 가족원 개별 연결 지원
-
-### 3. 🌳 3D 움직이는 관계 마을 (Three.js 3D 디오라마 + 2D 전환 지원)
-- 가계도·생태도 데이터가 **실시간 100% 연동**되어 입체적인 3D 동물의 숲 감성 섬 마을 디오라마로 살아 움직임 (**3D / 2D 마을 원클릭 전환** 지원)
-- **10종의 입체 3D 치비 동물 주민 캐릭터** (강아지, 고양이, 곰, 토끼, 여우, 다람쥐, 오리, 사슴, 판다, 펭귄) + 나이대별 3D 디테일(어르신 금테 안경, 아동 치비 체형, 클라이언트 반짝이는 3D 나뭇잎 마크, 고인 황금 헤일로 및 추억의 별빛 꽃밭)
-- **자유로운 3D 카메라 시점**: 빈 공간 드래그로 회전·마우스 휠 확대/축소 + 4종 원클릭 시점 프리셋(기본 / 가까이 / 위에서 / 측면)
-- **실제 관계 기반 자율 상호작용 AI**:
-  - **친밀/매우 친밀**: 가까이 다가서서 팔을 흔들며 하트(❤️)·음표(🎵)와 따뜻한 대화를 나눔
-  - **갈등/긴장**: 마주치면 번개(⚡)가 튀고 흔들리며 거리를 둠
-  - **단절**: 서로 접근을 피하고 고개를 돌림
-  - **생태도 자원 연계**: 캐릭터가 3D 복지관·병원·학교·이웃 등 마을 건물로 걸어가 도움을 받고, 3D 포물선 빛 구슬이 가족 집으로 흘러감
-- **직접 체험 인터랙션**: 3D 캐릭터를 클릭해 인사하거나, 마우스로 드래그해 다른 인물 옆에 놓아 관계 반응을 즉석에서 확인 가능
-- 시간대 테마(아침 / 오후 / 노을 / 밤+반딧불이), 광장으로 모으기, 힐링 BGM 및 동숲풍 효과음 지원
-
-### 4. 🔒 오프라인 로컬 저장 & 파일 백업
-- 모든 사례 정보는 외부 서버 전송 없이 내 PC의 로컬 앱 데이터 폴더에 자동 저장
-- `.maum.json` 개별 사례 파일 내보내기 / 불러오기 지원
+> Looking for the Korean edition? See [kijung4290/maum-forest](https://github.com/kijung4290/maum-forest).
 
 ---
 
-## 💻 개발 및 설치파일 빌드 방법
+## ✨ Key Features
+
+### 1. 📐 Standard Genogram & Animated Export
+- Standard social work symbols: Male (`□`), Female (`○`), Other (`◇`), Client / CT (double border), Deceased (`✕`), age inside nodes
+- Structural family ties: Marriage (solid), Cohabitation (dashed), Separation (`/`), Divorce (`//`), orthogonal parent–child trees, and automatic **dashed household boundaries**
+- Emotional relationship lines: Very Close / Fused (triple), Close (double), Normal (solid), Conflict / Tension (red zigzag), Distant (dashed), Cutoff (`─||─`)
+- **Live 3D Portrait Badges & Two-Way Dialogues**: Each node shows a real-time 3D clay avatar badge (toggle off for formal reports) and cycling role-aware two-way relationship speech bubbles with custom dialogue editing
+- **Animated Export (3 formats)** + Print-Ready **PNG / PDF**:
+  - **Interactive Offline HTML (`.html`)**: Self-contained single file running the exact same Genogram, Ecomap, and 3D Clay Village engine offline in any browser
+  - **Looping GIF (`.gif`)**: Drop directly into PowerPoint, Google Slides, Notion, or messaging apps
+  - **HD Video (`.webm`)**: Smooth 30fps 6-second clips for case conferences and presentations
+
+### 2. 🌐 Standard Ecomap
+- Cohabiting household members from the Genogram automatically populate the central Family System circle
+- Place and auto-arrange external resource systems (Welfare Center, Medical Clinic, School, Work, Neighbors, Faith/Community, Public Benefits, Legal/Protection, etc.)
+- Map relationship strength (Strong, Moderate, Weak, Stressful, Cutoff) and **resource/energy flow arrows** (`←` inflow, `→` drain/effort, `↔` mutual exchange) to either the whole family or individual members
+
+### 3. 🌳 Living 3D Paper-Clay Village (Three.js + One-Click 2D Mode)
+- **100% live-synced** with your Genogram and Ecomap — zero double data entry (**3D / 2D Village** one-click toggle)
+- **10 handmade matte paper-clay animal species**: Dog, Cat, Bear, Rabbit, Fox, Squirrel, Duck, Deer, Panda, and Penguin — with age-aware details (gold glasses for elders, smaller proportions for children, spinning leaf badge for the client, soft golden halo & memorial garden for deceased loved ones)
+- **Interactive 3D Camera**: Drag to orbit, scroll to zoom, or jump between 4 presets (Default / Close / Top / Side)
+- **Autonomous Relationship Simulation**:
+  - **Close / Very Close**: Residents walk together, wave with hearts (`❤️`) and musical notes (`🎵`), and share warm two-way dialogues
+  - **Conflict / Tension**: Encounters spark (`⚡`) as characters step back
+  - **Cutoff**: Residents avoid one another and look away
+  - **Ecological Visits**: Residents walk to community buildings (welfare center, clinic, school, neighbors) as glowing energy orbs arc back to the family home
+- Click any resident to greet, drag residents next to one another to observe reactions, gather everyone in the central plaza, shift time of day (Morning / Afternoon / Sunset / Night with fireflies), and toggle cozy BGM & SFX
+
+### 4. 🔒 Private by Design — 100% Local Storage
+- All case records stay strictly on your local computer; no personal client data is ever transmitted to external servers
+- Export and import individual cases as portable `.maum.json` files
+
+---
+
+## 💻 Development & Build
 
 ```bash
-# 의존성 설치
+# Install dependencies
 npm install
 
-# 개발 모드 실행 (Electron 데스크톱 창)
+# Run in development mode (Electron desktop window)
 npm run dev
 
-# 프로덕션 빌드 및 실행
+# Run web preview only (Vite dev server)
+npm run dev:web
+
+# Production build & launch Electron
 npm start
 
-# Windows 설치파일(.exe 인스톨러 + 포터블 .exe) 생성
+# Build Windows installer (.exe setup + portable .exe)
 npm run dist:win
 
-# 새 버전 자동 배포 (버전 1단계 올리고 빌드 + GitHub 푸시 + GitHub Release 게시 -> 앱 자동 업데이트!)
+# Automated release (bump version + build + push + GitHub Release)
 npm run release:publish
 ```
 
 ---
 
-## 🔄 자동 업데이트 동작 방식 (GitHub Releases 연동)
+## 🔄 Auto-Updates (GitHub Releases)
 
-1. **업데이트 배포 (원클릭 자동화)**:
-   - 코드를 수정한 뒤 `npm run release:publish` 명령 한 줄만 실행하면 자동으로 버전 업 → Windows 설치파일(`MaumForest-Setup-x.x.x.exe`) 및 `latest.yml` 빌드 → GitHub 푸시 → **GitHub Releases** 업로드까지 한 번에 완료됩니다.
-   - *(선택)* GitHub Actions 클라우드 자동 빌드까지 켜고 싶으시면 터미널에서 `gh auth refresh -s workflow` 실행 후 `docs/github-actions-release.yml`을 `.github/workflows/release.yml`로 복사해 푸시하시면 됩니다.
-2. **사용자(설치된 앱 자동 업데이트)**:
-   - 설치된 `마음숲 가계도·생태도` 프로그램을 실행하면 자동으로 GitHub Releases의 최신 버전을 확인하고 백그라운드에서 다운로드합니다.
-   - 상단 배너의 **[지금 재시작하여 업데이트]** 버튼을 누르거나 프로그램을 종료 후 다시 열면 새 버전이 자동으로 적용됩니다.
-   - 상단 버전 배지(`v1.0.0 🔄`)를 눌러 언제든 수동으로 업데이트를 확인할 수도 있습니다.
-
-생성된 로컬 설치파일은 `release/` 폴더에 저장됩니다.
+1. **Publishing a Release**:
+   - Run `npm run release:publish` to bump the version, build `MaumForest-EN-Setup-x.x.x.exe`, `MaumForest-EN-Portable-x.x.x.exe`, and `latest.yml`, push to GitHub, and publish to **GitHub Releases**.
+   - *(Optional)* Copy `docs/github-actions-release.yml` to `.github/workflows/release.yml` for cloud builds on Windows runners.
+2. **End-User Updates**:
+   - Packaged desktop builds automatically check GitHub Releases on launch and show a one-click **Restart Now to Update** banner when a new version is downloaded.

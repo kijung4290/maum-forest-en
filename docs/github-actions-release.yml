@@ -1,7 +1,7 @@
-# GitHub Actions 클라우드 자동 빌드 워크플로우 템플릿
-# 활성화 방법:
+# GitHub Actions cloud auto-build workflow template
+# How to enable:
 #   1) gh auth refresh -s workflow
-#   2) 이 파일을 .github/workflows/release.yml 로 복사 후 커밋/푸시
+#   2) Copy this file to .github/workflows/release.yml and commit/push
 
 name: Build & Auto-Release Windows Installer
 

@@ -1,7 +1,7 @@
 import { CaseRecord } from '../types/case';
 import { PRESET_CASES } from '../data/presets';
 
-const LOCAL_STORAGE_KEY = 'maum-forest-cases-v1';
+const LOCAL_STORAGE_KEY = 'maum-forest-en-cases-v1';
 
 export async function loadSavedCases(): Promise<CaseRecord[]> {
   try {

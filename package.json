@@ -1,12 +1,12 @@
 {
-  "name": "maum-forest",
-  "productName": "마음숲 가계도·생태도",
+  "name": "maum-forest-en",
+  "productName": "Maum Forest",
   "version": "1.2.0",
   "author": "kijung4290",
-  "description": "사례관리 표준 가계도·생태도 작성 및 동물의 숲 감성 인터랙티브 관계 마을 프로그램",
+  "description": "Offline desktop app for social work standard genograms, ecomaps, and a living 3D paper-clay relationship village",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kijung4290/maum-forest.git"
+    "url": "https://github.com/kijung4290/maum-forest-en.git"
   },
   "main": "dist-electron/main.js",
   "scripts": {
@@ -47,14 +47,14 @@
     "wait-on": "^8.0.2"
   },
   "build": {
-    "appId": "kr.casework.maumforest",
-    "productName": "마음숲 가계도·생태도",
+    "appId": "org.casework.maumforest.en",
+    "productName": "Maum Forest",
     "copyright": "Copyright © 2026 Maum Forest Case Management",
     "publish": [
       {
         "provider": "github",
         "owner": "kijung4290",
-        "repo": "maum-forest",
+        "repo": "maum-forest-en",
         "releaseType": "release"
       }
     ],
@@ -86,19 +86,19 @@
       "icon": "build/icon.ico"
     },
     "nsis": {
-      "artifactName": "MaumForest-Setup-${version}.${ext}",
+      "artifactName": "MaumForest-EN-Setup-${version}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "마음숲 가계도·생태도",
+      "shortcutName": "Maum Forest",
       "installerLanguages": [
-        "ko_KR"
+        "en_US"
       ],
-      "language": "1042"
+      "language": "1033"
     },
     "portable": {
-      "artifactName": "MaumForest-Portable-${version}.${ext}"
+      "artifactName": "MaumForest-EN-Portable-${version}.${ext}"
     }
   }
 }

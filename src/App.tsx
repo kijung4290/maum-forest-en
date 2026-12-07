@@ -40,7 +40,7 @@ export function App() {
   const [showExportModal, setShowExportModal] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
-  const [appVersion, setAppVersion] = useState<string>('1.0.0');
+  const [appVersion, setAppVersion] = useState<string>('1.2.0');
   const [updateStatus, setUpdateStatus] = useState<UpdateStatusPayload>({ state: 'idle' });
 
   const genogramSvgRef = useRef<SVGSVGElement | null>(null);
@@ -85,10 +85,10 @@ export function App() {
   const handleCheckUpdate = async () => {
     soundEngine.playPop();
     if (!window.electronAPI?.checkForUpdates) {
-      showToast('설치형 데스크톱 앱에서 GitHub 자동 업데이트가 지원됩니다.');
+      showToast('Automatic GitHub updates are supported in the installed desktop app.');
       return;
     }
-    setUpdateStatus({ state: 'checking', message: '업데이트 확인 중...' });
+    setUpdateStatus({ state: 'checking', message: 'Checking for updates...' });
     await window.electronAPI.checkForUpdates();
   };
 
@@ -121,16 +121,16 @@ export function App() {
     const id = `case-${Date.now()}`;
     const newCase: CaseRecord = {
       id,
-      title: `새 사례 ${cases.length + 1}`,
+      title: `New Case ${cases.length + 1}`,
       caseNumber: `2026-CM-${String(cases.length + 1).padStart(3, '0')}`,
-      workerName: '담당 사회복지사',
+      workerName: 'Caseworker',
       updatedAt: new Date().toISOString().slice(0, 10),
-      summary: '사례 개요와 주요 욕구를 기록하세요.',
+      summary: 'Enter a brief case summary and key needs.',
       people: [
         {
           id: `p-${Date.now()}-1`,
-          name: '홍길동',
-          role: '본인(CT)',
+          name: 'Alex Morgan',
+          role: 'Self (CT)',
           gender: 'male',
           age: 34,
           isClient: true,
@@ -150,11 +150,11 @@ export function App() {
       ecoSystems: [
         {
           id: `eco-${Date.now()}-1`,
-          name: '종합사회복지관',
+          name: 'Community Welfare Ctr',
           category: 'welfare',
           x: 200,
           y: 170,
-          notes: '사례관리 지원',
+          notes: 'Case management support',
         },
       ],
       ecoLinks: [
@@ -164,7 +164,7 @@ export function App() {
           targetType: 'family',
           relationType: 'strong',
           energyFlow: 'to-family',
-          label: '사례관리',
+          label: 'Case Management',
         },
       ],
     };
@@ -174,7 +174,7 @@ export function App() {
     setActiveCaseId(id);
     setSelection({ kind: 'person', id: newCase.people[0].id });
     setViewMode('genogram');
-    showToast('새 사례가 생성되었습니다.');
+    showToast('New case created.');
   };
 
   const handleDeleteCase = (id: string) => {
@@ -186,12 +186,12 @@ export function App() {
       setActiveCaseId(remaining[0].id);
       setSelection(null);
     }
-    showToast('사례를 삭제했습니다.');
+    showToast('Case deleted.');
   };
 
   const handleExportJson = async () => {
     const ok = await exportCaseJson(activeCase);
-    if (ok) showToast('사례 파일(.maum.json)을 저장했습니다.');
+    if (ok) showToast('Saved case file (.maum.json).');
   };
 
   const handleImportJson = async () => {
@@ -201,13 +201,13 @@ export function App() {
     setActiveCaseId(imported.id);
     setSelection(null);
     soundEngine.playHeart();
-    showToast(`"${imported.title}" 사례를 불러왔습니다.`);
+    showToast(`Imported case "${imported.title}".`);
   };
 
   const handleSavePng = async () => {
     try {
       const modeSuffix =
-        viewMode === 'genogram' ? '가계도' : viewMode === 'ecomap' ? '생태도' : '마음숲마을';
+        viewMode === 'genogram' ? 'Genogram' : viewMode === 'ecomap' ? 'Ecomap' : 'Village';
       const fileName = `${activeCase.title}_${modeSuffix}`;
 
       let dataUrl = '';
@@ -223,18 +223,18 @@ export function App() {
       const ok = await saveDataUrlPng(fileName, dataUrl);
       if (ok) {
         soundEngine.playHeart();
-        showToast(`${modeSuffix} PNG 이미지를 저장했습니다!`);
+        showToast(`Saved ${modeSuffix} PNG image!`);
       }
     } catch (err) {
       console.error(err);
-      showToast('이미지 저장 중 오류가 발생했습니다.');
+      showToast('Failed to save PNG image.');
     }
   };
 
   const handleExportPdf = async () => {
     if (window.electronAPI?.savePdf) {
-      const ok = (await window.electronAPI.savePdf(`${activeCase.title}_보고서`)).ok;
-      if (ok) showToast('PDF 보고서를 저장했습니다.');
+      const ok = (await window.electronAPI.savePdf(`${activeCase.title}_Report`)).ok;
+      if (ok) showToast('Saved PDF report.');
     } else {
       window.print();
     }
@@ -249,7 +249,7 @@ export function App() {
           <button
             onClick={() => setShowLeftSidebar((v) => !v)}
             className="p-2 rounded-xl hover:bg-[#FAF2E1] text-[#7D664E]"
-            title="사례 목록 열기/닫기"
+            title="Toggle Case List"
           >
             <PanelLeft className="w-4 h-4" />
           </button>
@@ -259,10 +259,10 @@ export function App() {
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <h1 className="text-sm font-black tracking-tight text-[#3E2F20]">마음숲</h1>
+                <h1 className="text-sm font-black tracking-tight text-[#3E2F20]">Maum Forest</h1>
                 <button
                   onClick={handleCheckUpdate}
-                  title="GitHub 최신 업데이트 확인"
+                  title="Check GitHub for latest updates"
                   className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#E9FBF0] hover:bg-[#D4F5E0] text-[#2F844B] text-[10px] font-extrabold transition-colors"
                 >
                   <span>v{appVersion}</span>
@@ -272,7 +272,7 @@ export function App() {
                 </button>
               </div>
               <p className="text-[10.5px] font-semibold text-[#8C7A66] leading-none">
-                표준 가계도·생태도 & 살아있는 관계 마을
+                Genogram · Ecomap & Living 3D Village
               </p>
             </div>
           </div>
@@ -292,7 +292,7 @@ export function App() {
             }`}
           >
             <GitFork className="w-3.5 h-3.5 text-sky-600" />
-            표준 가계도
+            Standard Genogram
           </button>
           <button
             onClick={() => {
@@ -306,7 +306,7 @@ export function App() {
             }`}
           >
             <Network className="w-3.5 h-3.5 text-amber-600" />
-            표준 생태도
+            Standard Ecomap
           </button>
           <button
             onClick={() => {
@@ -320,7 +320,7 @@ export function App() {
             }`}
           >
             <Trees className="w-3.5 h-3.5" />
-            3D 움직이는 관계 마을 ✨
+            3D Clay Village ✨
           </button>
         </nav>
 
@@ -332,15 +332,15 @@ export function App() {
               setShowExportModal(true);
             }}
             className="ac-pill-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-gradient-to-r from-[#58B970] to-[#3B9A53] text-white hover:brightness-105 shadow-ac-sm"
-            title="움직이는 가계도 HTML · GIF · 동영상으로 내보내기"
+            title="Export interactive HTML, animated GIF, or HD video"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            움직이는 내보내기
+            Animated Export
           </button>
           <button
             onClick={handleSavePng}
             className="ac-pill-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#FFF8E6] border border-[#E6CE95] text-[#7D5614] hover:bg-[#FFEFCA]"
-            title="현재 화면을 고화질 PNG 이미지로 저장"
+            title="Save current view as high-resolution PNG"
           >
             <Camera className="w-3.5 h-3.5" />
             PNG
@@ -348,7 +348,7 @@ export function App() {
           <button
             onClick={handleExportPdf}
             className="ac-pill-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white border border-[#E2D3B8] text-ac-ink hover:bg-[#FAF2E1]"
-            title="PDF 보고서 출력 / 인쇄"
+            title="Export / Print PDF Report"
           >
             <FileText className="w-3.5 h-3.5 text-ac-leaf" />
             PDF
@@ -356,7 +356,7 @@ export function App() {
           <button
             onClick={() => setShowRightInspector((v) => !v)}
             className="p-2 rounded-xl hover:bg-[#FAF2E1] text-[#7D664E]"
-            title="상세 편집 패널 열기/닫기"
+            title="Toggle Inspector Panel"
           >
             <PanelRight className="w-4 h-4" />
           </button>
@@ -385,7 +385,7 @@ export function App() {
               onClick={() => window.electronAPI?.installUpdate?.()}
               className="ac-pill-btn px-3 py-1 bg-[#368F4D] text-white hover:bg-[#2A753D] shadow-ac-sm text-xs font-extrabold"
             >
-              지금 재시작하여 업데이트
+              Restart Now to Update
             </button>
           )}
         </div>

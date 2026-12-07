@@ -39,7 +39,7 @@ const safeJs = jsCode.replace(/<\/script/gi, '<\\/script');
 const safeCss = cssCode.replace(/<\/style/gi, '<\\/style');
 
 const htmlTemplate = `<!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />

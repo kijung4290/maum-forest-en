@@ -348,10 +348,10 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
                     ? 'bg-gradient-to-r from-[#58B970] to-[#3B9A53] text-white'
                     : 'text-[#7C6853] hover:bg-[#FAF2E1]'
                 }`}
-                title="입체 3D 캐릭터와 디오라마 섬 마을"
+                title="3D Paper-Clay Characters & Island Diorama"
               >
                 <Box className="w-3 h-3" />
-                3D 마을
+                3D Village
               </button>
               <button
                 onClick={() => {
@@ -363,10 +363,10 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
                     ? 'bg-[#8C6239] text-white'
                     : 'text-[#7C6853] hover:bg-[#FAF2E1]'
                 }`}
-                title="클래식 2D 일러스트 마을"
+                title="Classic 2D Illustrated Village"
               >
                 <Layers className="w-3 h-3" />
-                2D 마을
+                2D Village
               </button>
             </div>
           )}
@@ -380,7 +380,7 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
             }`}
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            {isPlaying ? '일시정지' : '재생'}
+            {isPlaying ? 'Pause' : 'Play'}
           </button>
 
           {/* Speed selector */}
@@ -393,7 +393,7 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
                   speed === s ? 'bg-[#58B970] text-white' : 'text-ac-ink hover:bg-[#FAF2E1]'
                 }`}
               >
-                {s === 1.8 ? '빠르게' : `${s}x`}
+                {s === 1.8 ? 'Fast' : `${s}x`}
               </button>
             ))}
           </div>
@@ -401,10 +401,10 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
           <button
             onClick={() => worldRef.current && triggerGatherAtSquare(worldRef.current, caseData)}
             className="ac-pill-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[#FFF2CC] border border-[#E6C973] text-[#7D5813] hover:bg-[#FFE9AA]"
-            title="모든 캐릭터를 마을 광장으로 모아 관계 상호작용을 한눈에 관찰합니다"
+            title="Gather all residents in the central plaza to observe interactions at once"
           >
             <Users className="w-3.5 h-3.5" />
-            광장으로 모으기
+            Gather Plaza
           </button>
 
           <div className="h-5 w-px bg-[#DFD0B4] mx-0.5" />
@@ -417,9 +417,9 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
               onChange={(e) => setOverlayMode(e.target.value as OverlayMode)}
               className="bg-transparent outline-none text-ac-ink cursor-pointer"
             >
-              <option value="all">관계선: 모두 표시</option>
-              <option value="selected">관계선: 선택 인물만</option>
-              <option value="none">관계선: 숨기기</option>
+              <option value="all">Lines: Show All</option>
+              <option value="selected">Lines: Selected Only</option>
+              <option value="none">Lines: Hidden</option>
             </select>
           </div>
 
@@ -432,7 +432,7 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
-            생태도 건물
+            Buildings
           </button>
 
           <button
@@ -444,7 +444,7 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
             }`}
           >
             <MessageCircle className="w-3.5 h-3.5" />
-            말풍선
+            Bubbles
           </button>
         </div>
 
@@ -455,10 +455,10 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
               <Camera className="w-3 h-3 text-[#7C6853] mr-0.5" />
               {(
                 [
-                  ['default', '기본'],
-                  ['closeup', '가까이'],
-                  ['top', '위에서'],
-                  ['side', '측면'],
+                  ['default', 'Default'],
+                  ['closeup', 'Close'],
+                  ['top', 'Top'],
+                  ['side', 'Side'],
                 ] as const
               ).map(([key, label]) => (
                 <button
@@ -479,10 +479,10 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
           <div className="flex items-center bg-white border border-[#E2D3B8] rounded-full p-0.5">
             {(
               [
-                ['morning', Sunrise, '아침'],
-                ['afternoon', Sun, '오후'],
-                ['sunset', Sunset, '노을'],
-                ['night', Moon, '밤'],
+                ['morning', Sunrise, 'Morning'],
+                ['afternoon', Sun, 'Afternoon'],
+                ['sunset', Sunset, 'Sunset'],
+                ['night', Moon, 'Night'],
               ] as const
             ).map(([key, Icon, title]) => (
               <button
@@ -507,7 +507,7 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
                 ? 'bg-[#FEF3C7] border-[#EAB308] text-[#854D0E]'
                 : 'bg-white border-[#E2D3B8] text-ac-ink hover:bg-[#FAF2E1]'
             }`}
-            title="힐링 마을 배경음 켜기/끄기"
+            title="Toggle relaxing village BGM"
           >
             <Music className="w-3.5 h-3.5" />
             BGM
@@ -516,7 +516,7 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
           <button
             onClick={toggleSound}
             className="ac-pill-btn p-1.5 bg-white border border-[#E2D3B8] text-ac-ink hover:bg-[#FAF2E1]"
-            title={soundOn ? '효과음 끄기' : '효과음 켜기'}
+            title={soundOn ? 'Mute sound effects' : 'Enable sound effects'}
           >
             {soundOn ? <Volume2 className="w-4 h-4 text-ac-leaf" /> : <VolumeX className="w-4 h-4 text-stone-400" />}
           </button>
@@ -548,24 +548,24 @@ export const VillageCanvas: React.FC<VillageCanvasProps> = ({
         )}
 
         {/* Floating Live Relationship Summary Pill (bottom-left) */}
-        <div className="no-print absolute bottom-3 left-3 flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-full bg-[#FFFDF7]/95 border-2 border-[#E2D3B8] shadow-ac-sm text-xs font-bold text-ac-ink">
-          <span className="text-[#2E9E5B]">♥ 친밀 {stats.closeCount}</span>
-          <span className="text-[#E04F45]">⚡ 갈등 {stats.conflictCount}</span>
-          <span className="text-[#755353]">🚧 단절 {stats.cutoffCount}</span>
+        <div className="no-print absolute bottom-3 left-3 flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFDF7]/95 border-2 border-[#E2D3B8] shadow-ac-sm text-[11px] font-bold text-ac-ink">
+          <span className="text-[#2E9E5B]">♥ Close {stats.closeCount}</span>
+          <span className="text-[#E04F45]">⚡ Conflict {stats.conflictCount}</span>
+          <span className="text-[#755353]">🚧 Cutoff {stats.cutoffCount}</span>
           <span className="text-[#D4C3A3]">|</span>
-          <span className="text-[#3A8F58]">🌿 지지자원 {stats.supportEco}</span>
-          {stats.stressEco > 0 && <span className="text-[#D9534F]">💧 스트레스원 {stats.stressEco}</span>}
+          <span className="text-[#3A8F58]">🌿 Support {stats.supportEco}</span>
+          {stats.stressEco > 0 && <span className="text-[#D9534F]">💧 Stress {stats.stressEco}</span>}
         </div>
 
         {/* Helpful Interaction Hint (bottom-right) */}
-        <div className="no-print absolute bottom-3 right-3 hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFDF7]/92 border border-[#E2D3B8] text-[11px] font-semibold text-[#7A6652]">
+        <div className="no-print absolute bottom-3 right-3 hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFDF7]/92 border border-[#E2D3B8] text-[10.5px] font-semibold text-[#7A6652]">
           {renderMode === '3d' ? (
             <span>
-              💡 <strong>캐릭터 클릭/드래그</strong>로 상호작용 · <strong>빈 공간 드래그/휠</strong>로 3D 시점 회전·확대!
+              💡 <strong>Drag residents</strong> · <strong>Drag/scroll</strong> to orbit 3D
             </span>
           ) : (
             <span>
-              💡 캐릭터를 <strong>클릭</strong>해 대화하거나 <strong>드래그</strong>해서 다른 인물 옆에 놓아보세요!
+              💡 <strong>Click</strong> to greet · <strong>Drag</strong> near others
             </span>
           )}
         </div>

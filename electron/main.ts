@@ -23,26 +23,26 @@ function setupAutoUpdater(): void {
   autoUpdater.autoInstallOnAppQuit = true;
 
   autoUpdater.on('checking-for-update', () => {
-    sendUpdateStatus({ state: 'checking', message: '새 버전을 확인하고 있습니다...' });
+    sendUpdateStatus({ state: 'checking', message: 'Checking for updates...' });
   });
 
   autoUpdater.on('update-available', (info) => {
     sendUpdateStatus({
       state: 'available',
       version: info.version,
-      message: `새 버전 v${info.version}을 발견했습니다. 다운로드를 시작합니다...`,
+      message: `New version v${info.version} found. Starting download...`,
     });
   });
 
   autoUpdater.on('update-not-available', () => {
-    sendUpdateStatus({ state: 'not-available', message: '현재 최신 버전입니다.' });
+    sendUpdateStatus({ state: 'not-available', message: 'You are on the latest version.' });
   });
 
   autoUpdater.on('download-progress', (progress) => {
     sendUpdateStatus({
       state: 'downloading',
       percent: Math.round(progress.percent),
-      message: `업데이트 다운로드 중... (${Math.round(progress.percent)}%)`,
+      message: `Downloading update... (${Math.round(progress.percent)}%)`,
     });
   });
 
@@ -50,7 +50,7 @@ function setupAutoUpdater(): void {
     sendUpdateStatus({
       state: 'downloaded',
       version: info.version,
-      message: `v${info.version} 업데이트가 준비되었습니다! 재시작하면 바로 적용됩니다.`,
+      message: `v${info.version} update is ready! Restart to apply now.`,
     });
   });
 
@@ -58,7 +58,7 @@ function setupAutoUpdater(): void {
     console.error('AutoUpdater error:', err);
     sendUpdateStatus({
       state: 'error',
-      message: '업데이트 확인 중 문제가 발생했습니다. (오프라인 상태이거나 릴리스가 아직 없습니다)',
+      message: 'Could not check for updates (offline or no release published yet).',
     });
   });
 
@@ -73,7 +73,7 @@ function setupAutoUpdater(): void {
 }
 
 function getCasesFilePath(): string {
-  return path.join(app.getPath('userData'), 'maum-forest-cases.json');
+  return path.join(app.getPath('userData'), 'maum-forest-en-cases.json');
 }
 
 function createWindow(): void {
@@ -85,7 +85,7 @@ function createWindow(): void {
     height: 900,
     minWidth: 1080,
     minHeight: 700,
-    title: '마음숲 - 사례관리 가계도·생태도',
+    title: 'Maum Forest — Genogram, Ecomap & 3D Village',
     backgroundColor: '#FFF9EC',
     autoHideMenuBar: true,
     icon: fs.existsSync(iconPath) ? iconPath : undefined,
@@ -157,11 +157,11 @@ ipcMain.handle('cases:save', async (_event, payload: unknown) => {
 ipcMain.handle('file:exportCase', async (_event, suggestedName: string, jsonText: string) => {
   if (!mainWindow) return { ok: false, canceled: true };
   const result = await dialog.showSaveDialog(mainWindow, {
-    title: '사례 파일 내보내기',
+    title: 'Export Case File',
     defaultPath: `${suggestedName}.maum.json`,
     filters: [
-      { name: '마음숲 사례 파일', extensions: ['maum.json', 'json'] },
-      { name: '모든 파일', extensions: ['*'] },
+      { name: 'Maum Forest Case File', extensions: ['maum.json', 'json'] },
+      { name: 'All Files', extensions: ['*'] },
     ],
   });
   if (result.canceled || !result.filePath) {
@@ -174,11 +174,11 @@ ipcMain.handle('file:exportCase', async (_event, suggestedName: string, jsonText
 ipcMain.handle('file:importCase', async () => {
   if (!mainWindow) return { ok: false, canceled: true };
   const result = await dialog.showOpenDialog(mainWindow, {
-    title: '사례 파일 불러오기',
+    title: 'Import Case File',
     properties: ['openFile'],
     filters: [
-      { name: '마음숲 사례 파일', extensions: ['json'] },
-      { name: '모든 파일', extensions: ['*'] },
+      { name: 'Maum Forest Case File', extensions: ['json'] },
+      { name: 'All Files', extensions: ['*'] },
     ],
   });
   if (result.canceled || result.filePaths.length === 0) {
@@ -191,9 +191,9 @@ ipcMain.handle('file:importCase', async () => {
 ipcMain.handle('file:savePng', async (_event, suggestedName: string, dataUrl: string) => {
   if (!mainWindow) return { ok: false, canceled: true };
   const result = await dialog.showSaveDialog(mainWindow, {
-    title: '이미지(PNG)로 저장',
+    title: 'Save as PNG Image',
     defaultPath: `${suggestedName}.png`,
-    filters: [{ name: 'PNG 이미지', extensions: ['png'] }],
+    filters: [{ name: 'PNG Image', extensions: ['png'] }],
   });
   if (result.canceled || !result.filePath) {
     return { ok: false, canceled: true };
@@ -206,9 +206,9 @@ ipcMain.handle('file:savePng', async (_event, suggestedName: string, dataUrl: st
 ipcMain.handle('file:savePdf', async (_event, suggestedName: string) => {
   if (!mainWindow) return { ok: false, canceled: true };
   const result = await dialog.showSaveDialog(mainWindow, {
-    title: 'PDF 보고서로 저장',
+    title: 'Save as PDF Report',
     defaultPath: `${suggestedName}.pdf`,
-    filters: [{ name: 'PDF 문서', extensions: ['pdf'] }],
+    filters: [{ name: 'PDF Document', extensions: ['pdf'] }],
   });
   if (result.canceled || !result.filePath) {
     return { ok: false, canceled: true };
@@ -225,9 +225,9 @@ ipcMain.handle('file:savePdf', async (_event, suggestedName: string) => {
 ipcMain.handle('file:saveHtml', async (_event, suggestedName: string, htmlText: string) => {
   if (!mainWindow) return { ok: false, canceled: true };
   const result = await dialog.showSaveDialog(mainWindow, {
-    title: '움직이는 인터랙티브 가계도(HTML) 저장',
+    title: 'Save Interactive Animated HTML',
     defaultPath: `${suggestedName}.html`,
-    filters: [{ name: '움직이는 HTML 파일', extensions: ['html'] }],
+    filters: [{ name: 'Interactive HTML File', extensions: ['html'] }],
   });
   if (result.canceled || !result.filePath) {
     return { ok: false, canceled: true };
@@ -248,7 +248,7 @@ ipcMain.handle(
     if (!mainWindow) return { ok: false, canceled: true };
     const cleanExt = ext.replace(/^\./, '');
     const result = await dialog.showSaveDialog(mainWindow, {
-      title: `${filterName} 저장`,
+      title: `Save ${filterName}`,
       defaultPath: `${suggestedName}.${cleanExt}`,
       filters: [{ name: filterName, extensions: [cleanExt] }],
     });
@@ -272,7 +272,7 @@ ipcMain.handle('updater:check', async () => {
   if (!app.isPackaged) {
     sendUpdateStatus({
       state: 'not-available',
-      message: '개발 모드입니다. 설치형 버전에서 GitHub 자동 업데이트가 동작합니다.',
+      message: 'Running in dev mode. Auto-updates via GitHub Releases work in the packaged desktop app.',
     });
     return { ok: true, dev: true };
   }
@@ -280,7 +280,7 @@ ipcMain.handle('updater:check', async () => {
     await autoUpdater.checkForUpdates();
     return { ok: true };
   } catch (err) {
-    sendUpdateStatus({ state: 'error', message: '업데이트 확인에 실패했습니다.' });
+    sendUpdateStatus({ state: 'error', message: 'Failed to check for updates.' });
     return { ok: false, error: String(err) };
   }
 });

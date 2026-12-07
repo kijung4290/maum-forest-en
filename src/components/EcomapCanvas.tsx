@@ -248,7 +248,7 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
             }`}
           >
             <MousePointer2 className="w-3.5 h-3.5" />
-            선택/배치
+            Select/Move
           </button>
 
           <div className="h-5 w-px bg-[#DFD0B4] mx-0.5" />
@@ -270,7 +270,7 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
               className="ac-pill-btn flex items-center gap-1 px-3 py-1.5 text-xs font-bold bg-[#58B970] text-white hover:bg-[#46A55D] shadow-ac-sm"
             >
               <Plus className="w-3.5 h-3.5" />
-              외부체계 추가
+              Add System
             </button>
           </div>
 
@@ -289,7 +289,7 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
               }`}
             >
               <Link2 className="w-3.5 h-3.5" />
-              관계선 연결
+              Connect Link
             </button>
             {tool === 'link' && (
               <>
@@ -321,7 +321,7 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
         </div>
         ) : (
           <div className="text-xs font-extrabold text-[#5C4936] px-1">
-            🌐 표준 생태도 · 외부 자원 체계를 클릭해 상세 지원 내용을 확인하세요
+            🌐 Standard Ecomap · Click an external system to inspect support details
           </div>
         )}
 
@@ -332,7 +332,7 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
               className="ac-pill-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#E2D3B8] text-ac-ink hover:bg-[#FFF8EA]"
             >
               <Compass className="w-3.5 h-3.5 text-ac-leaf" />
-              원형 정렬
+              Arrange Circle
             </button>
           )}
           <div className="flex items-center bg-white border border-[#E2D3B8] rounded-full px-1">
@@ -343,7 +343,7 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
             <button onClick={() => setZoom((z) => Math.min(1.4, +(z + 0.1).toFixed(2)))} className="p-1 hover:text-ac-leaf">
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
-            <button onClick={() => setZoom(1)} className="p-1 hover:text-ac-leaf" title="초기화">
+            <button onClick={() => setZoom(1)} className="p-1 hover:text-ac-leaf" title="Reset zoom">
               <RotateCcw className="w-3 h-3" />
             </button>
           </div>
@@ -354,8 +354,8 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
         <div className="no-print bg-[#FFF4D6] border-b border-[#ECD8A2] px-4 py-1.5 text-xs font-semibold text-[#7A5414] flex items-center justify-between">
           <span>
             {pendingSystemId
-              ? '👉 중앙 [가족 체계 원] 또는 원 안의 [특정 가족원]을 클릭하여 연결을 완료하세요.'
-              : '👉 먼저 연결할 주변 [외부 체계 원]을 클릭하세요.'}
+              ? '👉 Click the center [Family System] circle or an individual [Family Member] inside to finish.'
+              : '👉 First click an outer [External System] circle to connect.'}
           </span>
           <button
             onClick={() => {
@@ -364,7 +364,7 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
             }}
             className="underline text-[#8C5A10]"
           >
-            완료/취소
+            Done / Cancel
           </button>
         </div>
       )}
@@ -382,10 +382,10 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
         >
           <g>
             <text x="24" y="30" fontSize="15" fontWeight="800" fill="#4A3B2C">
-              생태도 (Ecomap) · {caseData.title}
+              Ecomap · {caseData.title}
             </text>
             <text x="24" y="48" fontSize="11" fill="#8C7A66">
-              가계도 동거가구와 외부 환경·자원 체계 간의 관계 및 에너지 흐름
+              Household &amp; external support links and energy flow
             </text>
           </g>
 
@@ -471,9 +471,9 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
                   {link.label && (
                     <g transform={`translate(${straight.mid.x}, ${straight.mid.y - 11})`}>
                       <rect
-                        x={-Math.max(28, link.label.length * 5.6)}
+                        x={-Math.max(30, (link.label.length * 5.8 + 18) / 2)}
                         y="-9"
-                        width={Math.max(56, link.label.length * 11.2)}
+                        width={Math.max(60, link.label.length * 5.8 + 18)}
                         height="18"
                         rx="9"
                         fill={isSelected ? '#FEF3C7' : '#FFFFFF'}
@@ -524,7 +524,7 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
                 fontWeight="800"
                 fill="#357A47"
               >
-                가족 체계 (동거가구)
+                Family System (Household)
               </text>
 
               {/* Mini household genogram nodes inside */}
@@ -575,8 +575,8 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
                     <text x="0" y="4" textAnchor="middle" fontSize="11">
                       {ANIMAL_SPECIES_META[p.species].emoji}
                     </text>
-                    <text x="0" y="27" textAnchor="middle" fontSize="10" fontWeight="800" fill="#3E3024">
-                      {p.name}
+                    <text x="0" y="27" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#3E3024">
+                      {p.name.split(/\s+/)[0]}
                     </text>
                   </g>
                 );
@@ -614,11 +614,11 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
                   <text x="0" y="-12" textAnchor="middle" fontSize="18">
                     {meta.emoji}
                   </text>
-                  <text x="0" y="8" textAnchor="middle" fontSize="11" fontWeight="800" fill="#3B2E22">
-                    {sys.name.length > 9 ? `${sys.name.slice(0, 8)}…` : sys.name}
+                  <text x="0" y="8" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#3B2E22">
+                    {sys.name.length > 15 ? `${sys.name.slice(0, 14)}…` : sys.name}
                   </text>
-                  <text x="0" y="23" textAnchor="middle" fontSize="9" fontWeight="600" fill={meta.color}>
-                    {meta.label.split('·')[0]}
+                  <text x="0" y="23" textAnchor="middle" fontSize="8.5" fontWeight="600" fill={meta.color}>
+                    {meta.label.split('·')[0].trim()}
                   </text>
                 </g>
               );
@@ -626,11 +626,11 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
           </g>
 
           {/* Compact Built-in Ecomap Legend */}
-          <g transform="translate(718, 504)">
+          <g transform="translate(694, 504)">
             <rect
               x="0"
               y="0"
-              width="226"
+              width="250"
               height="102"
               rx="12"
               fill="rgba(255, 253, 248, 0.94)"
@@ -638,23 +638,23 @@ export const EcomapCanvas: React.FC<EcomapCanvasProps> = ({
               strokeWidth="1.4"
             />
             <text x="12" y="19" fontSize="10.5" fontWeight="800" fill="#5C4936">
-              표준 생태도 범례
+              Ecomap Legend
             </text>
             <g fontSize="9.5" fill="#6D5C4B" fontWeight="600">
               <line x1="12" y1="36" x2="38" y2="36" stroke="#2E9E5B" strokeWidth="3.8" />
-              <text x="45" y="39">강한 지지</text>
+              <text x="45" y="39">Strong Support</text>
 
-              <line x1="115" y1="36" x2="141" y2="36" stroke="#5A7890" strokeWidth="2" />
-              <text x="148" y="39">보통 교류</text>
+              <line x1="130" y1="36" x2="156" y2="36" stroke="#5A7890" strokeWidth="2" />
+              <text x="163" y="39">Moderate</text>
 
               <line x1="12" y1="56" x2="38" y2="56" stroke="#948B80" strokeWidth="2" strokeDasharray="5 4" />
-              <text x="45" y="59">약함/소원</text>
+              <text x="45" y="59">Weak / Tenuous</text>
 
-              <path d="M 115 56 L 120 52 L 125 60 L 130 52 L 135 60 L 140 56" fill="none" stroke="#DF4E45" strokeWidth="2" />
-              <text x="148" y="59">긴장/갈등</text>
+              <path d="M 130 56 L 135 52 L 140 60 L 145 52 L 150 60 L 155 56" fill="none" stroke="#DF4E45" strokeWidth="2" />
+              <text x="163" y="59">Stressful</text>
 
               <text x="12" y="84" fill="#5C4936">
-                → 자원·에너지 흐름 방향   ↔ 상호 교류
+                → Resource / Energy Flow   ↔ Mutual Exchange
               </text>
             </g>
           </g>

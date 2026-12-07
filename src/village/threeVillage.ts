@@ -549,11 +549,11 @@ export class ThreeVillageScene {
         ctx.strokeStyle = '#D9B886';
         ctx.lineWidth = 4;
         ctx.stroke();
-        ctx.font = '800 24px Pretendard, "Malgun Gothic", sans-serif';
+        ctx.font = '800 24px Inter, "Segoe UI", sans-serif';
         ctx.fillStyle = '#5C3D22';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('🏡 우리 가족 집', w / 2, h / 2 + 1);
+        ctx.fillText('🏡 Family Home', w / 2, h / 2 + 1);
       },
       260,
       64,
@@ -635,16 +635,16 @@ export class ThreeVillageScene {
         ctx.strokeStyle = meta.color;
         ctx.lineWidth = 4;
         ctx.stroke();
-        ctx.font = '800 22px Pretendard, "Malgun Gothic", sans-serif';
+        ctx.font = '800 20px Inter, "Segoe UI", sans-serif';
         ctx.fillStyle = '#3E2F20';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         const txt = `${meta.emoji} ${b.name}`;
-        ctx.fillText(txt.length > 14 ? `${txt.slice(0, 13)}…` : txt, w / 2, h / 2 + 1);
+        ctx.fillText(txt.length > 21 ? `${txt.slice(0, 20)}…` : txt, w / 2, h / 2 + 1);
       },
-      300,
+      320,
       64,
-      3.4,
+      3.55,
       0.72
     );
     label.position.set(0, 2.88, 0);
@@ -926,12 +926,12 @@ export class ThreeVillageScene {
           obj.userData = { kind: 'person', id: person.id };
         });
 
-        const nameSprite = createTextSprite(() => {}, 280, 56, 2.05, 0.41);
+        const nameSprite = createTextSprite(() => {}, 340, 56, 2.45, 0.41);
         nameSprite.position.set(0, 2.08, 0);
         nameSprite.renderOrder = 20;
         rig.root.add(nameSprite);
 
-        const speechSprite = createTextSprite(() => {}, 480, 96, 3.45, 0.69);
+        const speechSprite = createTextSprite(() => {}, 560, 96, 4.0, 0.69);
         speechSprite.position.set(0, 2.66, 0);
         speechSprite.visible = false;
         speechSprite.renderOrder = 30;
@@ -985,15 +985,16 @@ export class ThreeVillageScene {
             ctx.lineWidth = isSel ? 5 : 3;
             ctx.stroke();
 
-            ctx.font = '800 22px Pretendard, "Malgun Gothic", sans-serif';
+            ctx.font = '800 20px Inter, "Segoe UI", sans-serif';
             ctx.fillStyle = '#3E2F20';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             const badge = person.isClient ? '🌿 ' : person.isDeceased ? '✨ ' : '';
-            const text = `${badge}${person.name} (${person.role})`;
-            ctx.fillText(text.length > 15 ? `${text.slice(0, 14)}…` : text, w / 2, h / 2 + 1);
+            const shortPersonName = person.name.split(/\s+/)[0] || person.name;
+            const text = `${badge}${shortPersonName} (${person.role})`;
+            ctx.fillText(text.length > 24 ? `${text.slice(0, 23)}…` : text, w / 2, h / 2 + 1);
           },
-          280,
+          340,
           56
         );
       }
@@ -1025,15 +1026,15 @@ export class ThreeVillageScene {
               ctx.fill();
               ctx.stroke();
 
-              const fontSize = speech.length > 21 ? 18 : 21;
-              ctx.font = `700 ${fontSize}px Pretendard, "Malgun Gothic", sans-serif`;
+              const fontSize = speech.length > 34 ? 17 : 20;
+              ctx.font = `700 ${fontSize}px Inter, "Segoe UI", sans-serif`;
               ctx.fillStyle = '#3E2F20';
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              const shown = speech.length > 29 ? `${speech.slice(0, 28)}…` : speech;
+              const shown = speech.length > 46 ? `${speech.slice(0, 45)}…` : speech;
               ctx.fillText(shown, w / 2, (h - 18) / 2 + 3);
             },
-            480,
+            560,
             96
           );
         }

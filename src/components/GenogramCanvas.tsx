@@ -214,8 +214,8 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
     const meta = ANIMAL_SPECIES_META[species];
     const newPerson: Person = {
       id: `p-${Date.now()}`,
-      name: gender === 'male' ? '새 가족(남)' : gender === 'female' ? '새 가족(여)' : '새 가족',
-      role: '가족원',
+      name: gender === 'male' ? 'New Member (M)' : gender === 'female' ? 'New Member (F)' : 'New Member',
+      role: 'Family Member',
       gender,
       age: 35,
       isClient: caseData.people.length === 0,
@@ -435,7 +435,7 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
             }`}
           >
             <MousePointer2 className="w-3.5 h-3.5" />
-            선택/이동
+            Select/Move
           </button>
 
           <div className="h-5 w-px bg-[#DFD0B4] mx-0.5" />
@@ -443,18 +443,18 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
           <button
             onClick={() => handleAddPerson('male')}
             className="ac-pill-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-white text-ac-ink border border-[#E2D3B8] hover:bg-[#EFF7FC]"
-            title="남성 인물 추가 (□)"
+            title="Add Male Member (□)"
           >
             <Plus className="w-3.5 h-3.5 text-sky-600" />
-            <span>□ 남성</span>
+            <span>□ Male</span>
           </button>
           <button
             onClick={() => handleAddPerson('female')}
             className="ac-pill-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-white text-ac-ink border border-[#E2D3B8] hover:bg-[#FEF2F2]"
-            title="여성 인물 추가 (○)"
+            title="Add Female Member (○)"
           >
             <Plus className="w-3.5 h-3.5 text-rose-500" />
-            <span>○ 여성</span>
+            <span>○ Female</span>
           </button>
 
           <div className="h-5 w-px bg-[#DFD0B4] mx-0.5" />
@@ -473,7 +473,7 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
               }`}
             >
               <Link2 className="w-3.5 h-3.5" />
-              부부/동거 연결
+              Partner
             </button>
             {tool === 'partner' && (
               <select
@@ -502,7 +502,7 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
             }`}
           >
             <Users className="w-3.5 h-3.5" />
-            부모-자녀 연결
+            Parent–Child
           </button>
 
           {/* Emotional link tool */}
@@ -519,7 +519,7 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
               }`}
             >
               <HeartHandshake className="w-3.5 h-3.5" />
-              정서적 관계선
+              Emotional Line
             </button>
             {tool === 'emotional' && (
               <select
@@ -538,7 +538,7 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
         </div>
         ) : (
           <div className="text-xs font-extrabold text-[#5C4936] px-1">
-            📐 움직이는 표준 가계도 · 인물을 클릭해 대사와 관계를 살펴보세요
+            📐 Interactive Standard Genogram · Click any person to explore dialogues & ties
           </div>
         )}
 
@@ -547,10 +547,10 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
           <button
             onClick={() => setShowEmotionalLines((v) => !v)}
             className="ac-pill-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#E2D3B8] text-ac-ink hover:bg-[#FFF8EA]"
-            title="정서적 관계선 표시 전환"
+            title="Toggle emotional relationship lines"
           >
             {showEmotionalLines ? <Eye className="w-3.5 h-3.5 text-ac-leaf" /> : <EyeOff className="w-3.5 h-3.5 text-stone-400" />}
-            관계선
+            Ties
           </button>
           <button
             onClick={() => setShowDialogues((v) => !v)}
@@ -559,10 +559,10 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
                 ? 'bg-[#E9FBF0] border-[#9AD8B1] text-[#286B3E]'
                 : 'bg-white border-[#E2D3B8] text-ac-ink hover:bg-[#FFF8EA]'
             }`}
-            title="가족 간 관계 대사 말풍선 표시 전환"
+            title="Toggle two-way relationship dialogue bubbles"
           >
             <MessageCircle className="w-3.5 h-3.5" />
-            관계 대사
+            Dialogues
           </button>
           <button
             onClick={() => setAnimateMotion((v) => !v)}
@@ -571,26 +571,26 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
                 ? 'bg-[#E9FBF0] border-[#9AD8B1] text-[#286B3E]'
                 : 'bg-white border-[#E2D3B8] text-ac-ink hover:bg-[#FFF8EA]'
             }`}
-            title="가계도 캐릭터 및 관계선 움직임 미리보기 켜기/끄기"
+            title="Toggle live motion preview on the genogram"
           >
             {animateMotion ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-            {animateMotion ? '움직임 ON' : '정지'}
+            {animateMotion ? 'Motion ON' : 'Paused'}
           </button>
           <button
             onClick={() => setShowAnimalBadges((v) => !v)}
             className="ac-pill-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#E2D3B8] text-ac-ink hover:bg-[#FFF8EA]"
-            title="3D 캐릭터 초상화 뱃지 표시 전환 (공식 보고서 출력 시 끌 수 있습니다)"
+            title="Toggle 3D character portrait badges (turn off for formal reports)"
           >
             <span>🐾</span>
-            {showAnimalBadges ? '3D 캐릭터 표시' : '표준 기호만'}
+            {showAnimalBadges ? '3D Badges' : 'Symbols Only'}
           </button>
           <button
             onClick={handleAutoLayout}
             className={`ac-pill-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#E2D3B8] text-ac-ink hover:bg-[#FFF8EA] ${readOnly ? 'hidden' : ''}`}
-            title="세대별 자동 정렬"
+            title="Auto-arrange by generation"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            정렬
+            Layout
           </button>
           <div className="flex items-center bg-white border border-[#E2D3B8] rounded-full px-1">
             <button onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.1).toFixed(2)))} className="p-1 hover:text-ac-leaf">
@@ -606,7 +606,7 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
                 setPan({ x: 0, y: 0 });
               }}
               className="p-1 hover:text-ac-leaf"
-              title="화면 초기화"
+              title="Reset view"
             >
               <RotateCcw className="w-3 h-3" />
             </button>
@@ -620,16 +620,16 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
           <span>
             {tool === 'partner' &&
               (pendingSourceId
-                ? '👉 두 번째 배우자/파트너 인물을 클릭해 연결하세요.'
-                : '👉 부부·동거 관계를 연결할 첫 번째 인물을 클릭하세요.')}
+                ? '👉 Click the second partner/spouse to complete the link.'
+                : '👉 Click the first partner/spouse to start a marriage or cohabitation link.')}
             {tool === 'parent-child' &&
               (pendingSourceId
-                ? '👉 자녀 인물을 클릭해 연결하세요.'
-                : '👉 부모의 부부 연결선(또는 한부모 인물)을 먼저 클릭하세요.')}
+                ? '👉 Click the child node to connect.'
+                : '👉 Click the parents’ partner line (or a single parent) first.')}
             {tool === 'emotional' &&
               (pendingSourceId
-                ? `👉 정서적 관계(${EMOTIONAL_RELATION_META[newEmotionalType].shortLabel})를 연결할 상대 인물을 클릭하세요.`
-                : '👉 정서적 관계선을 시작할 첫 번째 인물을 클릭하세요.')}
+                ? `👉 Click the other family member to connect (${EMOTIONAL_RELATION_META[newEmotionalType].shortLabel}).`
+                : '👉 Click the first person to start an emotional relationship line.')}
           </span>
           <button
             onClick={() => {
@@ -638,7 +638,7 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
             }}
             className="underline text-[#8C5A10] hover:text-black"
           >
-            완료/취소
+            Done / Cancel
           </button>
         </div>
       )}
@@ -662,10 +662,10 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
           {/* Report header inside SVG so PNG exports include case metadata */}
           <g>
             <text x="24" y="30" fontSize="15" fontWeight="800" fill="#4A3B2C">
-              가계도 (Genogram) · {caseData.title}
+              Genogram · {caseData.title}
             </text>
             <text x="24" y="48" fontSize="11" fill="#8C7A66">
-              사례번호: {caseData.caseNumber} | 담당: {caseData.workerName} | 수정일: {caseData.updatedAt}
+              Case #: {caseData.caseNumber} | Worker: {caseData.workerName} | Updated: {caseData.updatedAt}
             </text>
           </g>
 
@@ -687,9 +687,9 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
                   const minY = Math.min(...members.map((m) => m.y)) - 64;
                   return (
                     <g transform={`translate(${minX}, ${minY})`}>
-                      <rect x="0" y="0" width="76" height="22" rx="11" fill="#58A86C" />
-                      <text x="38" y="15" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF">
-                        동거가구
+                      <rect x="0" y="0" width="84" height="22" rx="11" fill="#58A86C" />
+                      <text x="42" y="15" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF">
+                        Household
                       </text>
                     </g>
                   );
@@ -909,9 +909,9 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
                     {link.label && (
                       <g transform={`translate(${base.mid.x}, ${base.mid.y - 12})`}>
                         <rect
-                          x={-Math.max(26, link.label.length * 5.6)}
+                          x={-Math.max(30, (link.label.length * 5.8 + 18) / 2)}
                           y="-9"
-                          width={Math.max(52, link.label.length * 11.2)}
+                          width={Math.max(60, link.label.length * 5.8 + 18)}
                           height="18"
                           rx="9"
                           fill={isSelected ? '#FEF3C7' : '#FFFFFF'}
@@ -1129,7 +1129,7 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
                     fill="#7D6B59"
                   >
                     {person.role}
-                    {person.isDeceased && person.deathYear ? ` (故 ${person.deathYear})` : ''}
+                    {person.isDeceased && person.deathYear ? ` (d. ${person.deathYear})` : ''}
                   </text>
                 </g>
               );
@@ -1137,8 +1137,8 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
 
             {/* 6. Live Relationship Speech Bubbles (intuitive storytelling on the Genogram) */}
             {activeBubbles.map((b) => {
-              const display = b.text.length > 26 ? `${b.text.slice(0, 25)}…` : b.text;
-              const bw = Math.min(250, Math.max(110, display.length * 8.6 + 22));
+              const display = b.text.length > 44 ? `${b.text.slice(0, 43)}…` : b.text;
+              const bw = Math.min(285, Math.max(120, display.length * 5.7 + 24));
               const clampedX = Math.max(bw / 2 + 16, Math.min(960 - bw / 2 - 16, b.x));
               const clampedY = Math.max(66, b.y);
               return (
@@ -1179,11 +1179,11 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
           </g>
 
           {/* Compact Built-in Standard Legend (bottom-right of SVG for clean PNG/PDF export) */}
-          <g transform="translate(708, 494)">
+          <g transform="translate(684, 494)">
             <rect
               x="0"
               y="0"
-              width="236"
+              width="260"
               height="112"
               rx="12"
               fill="rgba(255, 253, 248, 0.94)"
@@ -1191,36 +1191,36 @@ export const GenogramCanvas: React.FC<GenogramCanvasProps> = ({
               strokeWidth="1.4"
             />
             <text x="12" y="19" fontSize="10.5" fontWeight="800" fill="#5C4936">
-              표준 가계도 범례
+              Genogram Legend
             </text>
             <g fontSize="9.5" fill="#6D5C4B" fontWeight="600">
               <rect x="12" y="28" width="11" height="11" fill="#FFF" stroke="#4A3B2C" strokeWidth="1.5" />
-              <text x="28" y="37">남성</text>
+              <text x="28" y="37">Male</text>
               <circle cx="72" cy="33.5" r="5.5" fill="#FFF" stroke="#4A3B2C" strokeWidth="1.5" />
-              <text x="83" y="37">여성</text>
-              <circle cx="123" cy="33.5" r="5.5" fill="#FFF" stroke="#D96B27" strokeWidth="1.5" />
-              <circle cx="123" cy="33.5" r="3.2" fill="none" stroke="#D96B27" strokeWidth="1.1" />
-              <text x="134" y="37">클라이언트(CT)</text>
+              <text x="83" y="37">Female</text>
+              <circle cx="136" cy="33.5" r="5.5" fill="#FFF" stroke="#D96B27" strokeWidth="1.5" />
+              <circle cx="136" cy="33.5" r="3.2" fill="none" stroke="#D96B27" strokeWidth="1.1" />
+              <text x="147" y="37">Client (CT)</text>
 
               <line x1="12" y1="56" x2="36" y2="56" stroke="#34B368" strokeWidth="1.8" />
               <line x1="12" y1="60" x2="36" y2="60" stroke="#34B368" strokeWidth="1.8" />
-              <text x="42" y="61">친밀(이중선)</text>
+              <text x="42" y="61">Close (Double)</text>
 
-              <path d="M 118 58 L 122 54 L 126 62 L 130 54 L 134 62 L 138 58" fill="none" stroke="#E04F45" strokeWidth="1.8" />
-              <text x="144" y="61">갈등/긴장</text>
+              <path d="M 130 58 L 134 54 L 138 62 L 142 54 L 146 62 L 150 58" fill="none" stroke="#E04F45" strokeWidth="1.8" />
+              <text x="156" y="61">Conflict</text>
 
               <line x1="12" y1="79" x2="36" y2="79" stroke="#8D847A" strokeWidth="1.8" strokeDasharray="4 3" />
-              <text x="42" y="82">소원/원거리</text>
+              <text x="42" y="82">Distant</text>
 
-              <line x1="118" y1="79" x2="125" y2="79" stroke="#6C4B4B" strokeWidth="1.8" />
-              <line x1="125" y1="74" x2="125" y2="84" stroke="#6C4B4B" strokeWidth="1.8" />
-              <line x1="131" y1="74" x2="131" y2="84" stroke="#6C4B4B" strokeWidth="1.8" />
-              <line x1="131" y1="79" x2="138" y2="79" stroke="#6C4B4B" strokeWidth="1.8" />
-              <text x="144" y="82">단절</text>
+              <line x1="130" y1="79" x2="137" y2="79" stroke="#6C4B4B" strokeWidth="1.8" />
+              <line x1="137" y1="74" x2="137" y2="84" stroke="#6C4B4B" strokeWidth="1.8" />
+              <line x1="143" y1="74" x2="143" y2="84" stroke="#6C4B4B" strokeWidth="1.8" />
+              <line x1="143" y1="79" x2="150" y2="79" stroke="#6C4B4B" strokeWidth="1.8" />
+              <text x="156" y="82">Cutoff</text>
 
               <rect x="12" y="92" width="24" height="10" rx="4" fill="rgba(184,232,196,0.2)" stroke="#58A86C" strokeDasharray="3 2" />
-              <text x="42" y="100">동거가구</text>
-              <text x="118" y="100">✕ 사망   / 별거   // 이혼</text>
+              <text x="42" y="100">Household</text>
+              <text x="112" y="100">✕ Deceased  / Sep.  // Div.</text>
             </g>
           </g>
         </svg>

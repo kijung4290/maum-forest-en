@@ -212,10 +212,10 @@ export function renderVillageWorld(
     ctx.setLineDash([5, 5]);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.font = '700 11px Pretendard, sans-serif';
+    ctx.font = '700 11px Inter, "Segoe UI", sans-serif';
     ctx.fillStyle = opts.timeOfDay === 'night' ? '#FFF4C2' : '#7C6843';
     ctx.textAlign = 'center';
-    ctx.fillText('✨ 추억의 꽃밭 ✨', HOUSE_X, 114);
+    ctx.fillText('✨ Memorial Garden ✨', HOUSE_X, 114);
     ctx.restore();
   }
 
@@ -258,7 +258,7 @@ export function renderVillageWorld(
     });
   });
 
-  // Central Family Cottage (동거가구 집)
+  // Central Family Cottage (Household)
   renderQueue.push({
     y: HOUSE_Y + 14,
     draw: () => drawFamilyCottage(ctx, HOUSE_X, HOUSE_Y, pal.isNight || opts.timeOfDay === 'sunset', caseData),
@@ -638,8 +638,8 @@ function drawFamilyCottage(
 
   // Wooden nameplate sign
   const householdCount = caseData.people.filter((p) => p.livesInHousehold && !p.isDeceased).length;
-  const label = `🏡 우리 집 (${householdCount}인 가구)`;
-  ctx.font = '800 11.5px Pretendard, sans-serif';
+  const label = `🏡 Family Home (${householdCount})`;
+  ctx.font = '800 11.5px Inter, "Segoe UI", sans-serif';
   const tw = ctx.measureText(label).width + 20;
   ctx.fillStyle = '#FFFDF5';
   ctx.strokeStyle = '#C9A87C';
@@ -736,8 +736,8 @@ function drawEcoBuilding(
   ctx.fill();
 
   // Building Name Signboard
-  const shortName = b.name.length > 11 ? `${b.name.slice(0, 10)}…` : b.name;
-  ctx.font = '800 11px Pretendard, sans-serif';
+  const shortName = b.name.length > 18 ? `${b.name.slice(0, 17)}…` : b.name;
+  ctx.font = '800 11px Inter, "Segoe UI", sans-serif';
   const tw = ctx.measureText(shortName).width + 18;
   ctx.fillStyle = isSelected ? '#FEF3C7' : 'rgba(255, 253, 246, 0.95)';
   ctx.strokeStyle = meta.color;
@@ -936,7 +936,7 @@ function drawVillager(
 
   // Name & Role Pill Tag under feet
   const label = person.isClient ? `★ ${person.name} (${person.role})` : `${person.name} (${person.role})`;
-  ctx.font = '800 10.5px Pretendard, sans-serif';
+  ctx.font = '800 10.5px Inter, "Segoe UI", sans-serif';
   const tw = ctx.measureText(label).width + 14;
   ctx.fillStyle = person.isClient
     ? '#FFF2CC'
@@ -1285,9 +1285,9 @@ function drawSpeechBubble(
 ) {
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.font = '700 11.5px Pretendard, sans-serif';
+  ctx.font = '700 11.5px Inter, "Segoe UI", sans-serif';
   const metrics = ctx.measureText(text);
-  const w = Math.min(220, metrics.width + 24);
+  const w = Math.min(285, metrics.width + 24);
   const h = 28;
   const bx = Math.max(16, Math.min(WORLD_W - w - 16, x - w / 2));
   const by = Math.max(12, y - h);

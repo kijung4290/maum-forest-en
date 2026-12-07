@@ -27,14 +27,14 @@ export const CaseSidebar: React.FC<CaseSidebarProps> = ({
         <div className="flex items-center justify-between mb-2">
           <span className="flex items-center gap-1.5 text-xs font-extrabold text-[#5E4832]">
             <FolderOpen className="w-4 h-4 text-ac-leaf" />
-            사례 목록 ({cases.length})
+            Cases ({cases.length})
           </span>
           <button
             onClick={onCreateCase}
             className="ac-pill-btn flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-ac-leaf text-white hover:bg-ac-leafDark shadow-ac-sm"
           >
             <FilePlus2 className="w-3 h-3" />
-            새 사례
+            New Case
           </button>
         </div>
 
@@ -44,14 +44,14 @@ export const CaseSidebar: React.FC<CaseSidebarProps> = ({
             className="flex items-center justify-center gap-1 py-1.5 rounded-xl bg-white border border-[#E2D3B8] text-[11px] font-bold text-ac-ink hover:bg-[#FFF9EC]"
           >
             <Upload className="w-3 h-3 text-sky-600" />
-            불러오기
+            Import
           </button>
           <button
             onClick={onExportCase}
             className="flex items-center justify-center gap-1 py-1.5 rounded-xl bg-white border border-[#E2D3B8] text-[11px] font-bold text-ac-ink hover:bg-[#FFF9EC]"
           >
             <Download className="w-3 h-3 text-emerald-600" />
-            백업 저장
+            Backup
           </button>
         </div>
       </div>
@@ -80,7 +80,7 @@ export const CaseSidebar: React.FC<CaseSidebarProps> = ({
                       onDeleteCase(c.id);
                     }}
                     className="opacity-0 group-hover:opacity-100 p-1 rounded-md text-stone-400 hover:text-rose-500 hover:bg-rose-50 transition-opacity"
-                    title="사례 삭제"
+                    title="Delete case"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -88,7 +88,7 @@ export const CaseSidebar: React.FC<CaseSidebarProps> = ({
               </div>
               <div className="mt-1.5 flex items-center justify-between text-[10px] font-semibold text-[#8C7A66]">
                 <span>{c.caseNumber}</span>
-                <span>가족 {c.people.length} · 자원 {c.ecoSystems.length}</span>
+                <span>{c.people.length} People · {c.ecoSystems.length} Systems</span>
               </div>
             </div>
           );
@@ -96,8 +96,8 @@ export const CaseSidebar: React.FC<CaseSidebarProps> = ({
       </div>
 
       <div className="p-3 border-t border-[#E6D7BD] bg-[#F5EAD3]/70 text-[10.5px] text-[#7D6852] leading-relaxed">
-        <div className="font-extrabold text-[#4E3B28] mb-0.5">🌿 로컬 오프라인 자동저장</div>
-        사례 개인정보는 외부 서버로 전송되지 않고 내 PC에만 안전하게 저장됩니다.
+        <div className="font-extrabold text-[#4E3B28] mb-0.5">🌿 Offline Local Auto-Save</div>
+        Case data stays safely on your computer and is never sent to external servers.
       </div>
     </aside>
   );

@@ -162,16 +162,16 @@ export function renderAnimatedGenogramFrame(
   }
 
   // 2. Header metadata
-  ctx.font = '800 16px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = '800 16px Inter, "Segoe UI", sans-serif';
   ctx.fillStyle = '#4A3B2C';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillText(`가계도 (Genogram) · ${caseData.title}`, 24, 30);
+  ctx.fillText(`Genogram · ${caseData.title}`, 24, 30);
 
-  ctx.font = '600 11px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = '600 11px Inter, "Segoe UI", sans-serif';
   ctx.fillStyle = '#8C7A66';
   ctx.fillText(
-    `사례번호: ${caseData.caseNumber} | 담당: ${caseData.workerName} | 수정일: ${caseData.updatedAt}`,
+    `Case #: ${caseData.caseNumber} | Worker: ${caseData.workerName} | Updated: ${caseData.updatedAt}`,
     24,
     48
   );
@@ -216,17 +216,17 @@ export function renderAnimatedGenogramFrame(
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // 동거가구 pill
+    // Household pill
     const pillX = Math.min(...householdMembers.map((m) => m.x)) - 44;
     const pillY = Math.min(...householdMembers.map((m) => m.y)) - 64;
-    drawRoundedRect(ctx, pillX, pillY, 76, 22, 11);
+    drawRoundedRect(ctx, pillX, pillY, 84, 22, 11);
     ctx.fillStyle = '#58A86C';
     ctx.fill();
-    ctx.font = '700 10.5px Pretendard, "Malgun Gothic", sans-serif';
+    ctx.font = '700 10.5px Inter, "Segoe UI", sans-serif';
     ctx.fillStyle = '#FFFFFF';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('동거가구', pillX + 38, pillY + 11.5);
+    ctx.fillText('Household', pillX + 42, pillY + 11.5);
     ctx.restore();
   }
 
@@ -270,7 +270,7 @@ export function renderAnimatedGenogramFrame(
     }
 
     if (link.yearLabel) {
-      ctx.font = '700 10.5px Pretendard, "Malgun Gothic", sans-serif';
+      ctx.font = '700 10.5px Inter, "Segoe UI", sans-serif';
       ctx.fillStyle = '#7D6B59';
       ctx.textAlign = 'center';
       ctx.fillText(link.yearLabel, midX, dropY - 11);
@@ -404,14 +404,14 @@ export function renderAnimatedGenogramFrame(
 
       // Label pill
       if (link.label) {
-        const pillW = Math.max(54, link.label.length * 11.4);
+        const pillW = Math.max(60, link.label.length * 5.8 + 18);
         drawRoundedRect(ctx, mid.x - pillW / 2, mid.y - 21, pillW, 18, 9);
         ctx.fillStyle = '#FFFFFF';
         ctx.fill();
         ctx.strokeStyle = meta.color;
         ctx.lineWidth = 1.25;
         ctx.stroke();
-        ctx.font = '700 9.5px Pretendard, "Malgun Gothic", sans-serif';
+        ctx.font = '700 9.5px Inter, "Segoe UI", sans-serif';
         ctx.fillStyle = meta.color;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -501,7 +501,7 @@ export function renderAnimatedGenogramFrame(
 
     // Age inside symbol
     if (person.age !== undefined) {
-      ctx.font = '800 13.5px Pretendard, "Malgun Gothic", sans-serif';
+      ctx.font = '800 13.5px Inter, "Segoe UI", sans-serif';
       ctx.fillStyle = person.isDeceased ? '#7A6E65' : '#3E3024';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -513,7 +513,7 @@ export function renderAnimatedGenogramFrame(
       drawRoundedRect(ctx, -32, -32, 26, 16, 8);
       ctx.fillStyle = '#E07A2F';
       ctx.fill();
-      ctx.font = '800 9.5px Pretendard, "Malgun Gothic", sans-serif';
+      ctx.font = '800 9.5px Inter, "Segoe UI", sans-serif';
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -564,15 +564,15 @@ export function renderAnimatedGenogramFrame(
     }
 
     // Name & Role caption
-    ctx.font = '800 12.5px Pretendard, "Malgun Gothic", sans-serif';
+    ctx.font = '800 12.5px Inter, "Segoe UI", sans-serif';
     ctx.fillStyle = '#3E3024';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     ctx.fillText(person.name, 0, NODE_R + 16);
 
-    ctx.font = '600 10.5px Pretendard, "Malgun Gothic", sans-serif';
+    ctx.font = '600 10.5px Inter, "Segoe UI", sans-serif';
     ctx.fillStyle = '#7D6B59';
-    const roleText = `${person.role}${person.isDeceased && person.deathYear ? ` (故 ${person.deathYear})` : ''}`;
+    const roleText = `${person.role}${person.isDeceased && person.deathYear ? ` (d. ${person.deathYear})` : ''}`;
     ctx.fillText(roleText, 0, NODE_R + 30);
 
     ctx.restore();
@@ -589,8 +589,8 @@ export function renderAnimatedGenogramFrame(
     if (src && tgt) {
       const sameRow = Math.abs(src.y - tgt.y) < 35;
       const drawBubble = (x: number, y: number, text: string, color: string) => {
-        const display = text.length > 26 ? `${text.slice(0, 25)}…` : text;
-        const bw = Math.min(250, Math.max(110, display.length * 8.6 + 22));
+        const display = text.length > 44 ? `${text.slice(0, 43)}…` : text;
+        const bw = Math.min(285, Math.max(120, display.length * 5.7 + 24));
         const bx = Math.max(bw / 2 + 16, Math.min(GENO_W - bw / 2 - 16, x));
         const by = Math.max(68, y);
 
@@ -611,7 +611,7 @@ export function renderAnimatedGenogramFrame(
         ctx.fill();
         ctx.stroke();
 
-        ctx.font = '700 10px Pretendard, "Malgun Gothic", sans-serif';
+        ctx.font = '700 10px Inter, "Segoe UI", sans-serif';
         ctx.fillStyle = '#3E2F20';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -626,20 +626,20 @@ export function renderAnimatedGenogramFrame(
 
   // 8. Built-in Standard Legend (bottom-right)
   ctx.save();
-  ctx.translate(708, 494);
-  drawRoundedRect(ctx, 0, 0, 236, 112, 12);
+  ctx.translate(684, 494);
+  drawRoundedRect(ctx, 0, 0, 260, 112, 12);
   ctx.fillStyle = 'rgba(255, 253, 248, 0.95)';
   ctx.fill();
   ctx.strokeStyle = '#E2D3B8';
   ctx.lineWidth = 1.4;
   ctx.stroke();
 
-  ctx.font = '800 10.5px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = '800 10.5px Inter, "Segoe UI", sans-serif';
   ctx.fillStyle = '#5C4936';
   ctx.textAlign = 'left';
-  ctx.fillText('표준 가계도 범례', 12, 19);
+  ctx.fillText('Genogram Legend', 12, 19);
 
-  ctx.font = '600 9.5px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = '600 9.5px Inter, "Segoe UI", sans-serif';
   ctx.fillStyle = '#6D5C4B';
   // Male
   ctx.fillStyle = '#FFFFFF';
@@ -648,7 +648,7 @@ export function renderAnimatedGenogramFrame(
   ctx.fillRect(12, 28, 11, 11);
   ctx.strokeRect(12, 28, 11, 11);
   ctx.fillStyle = '#6D5C4B';
-  ctx.fillText('남성', 28, 37);
+  ctx.fillText('Male', 28, 37);
   // Female
   ctx.beginPath();
   ctx.arc(72, 33.5, 5.5, 0, Math.PI * 2);
@@ -656,16 +656,16 @@ export function renderAnimatedGenogramFrame(
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = '#6D5C4B';
-  ctx.fillText('여성', 83, 37);
+  ctx.fillText('Female', 83, 37);
   // CT
   ctx.strokeStyle = '#D96B27';
   ctx.beginPath();
-  ctx.arc(123, 33.5, 5.5, 0, Math.PI * 2);
+  ctx.arc(136, 33.5, 5.5, 0, Math.PI * 2);
   ctx.stroke();
   ctx.beginPath();
-  ctx.arc(123, 33.5, 3.2, 0, Math.PI * 2);
+  ctx.arc(136, 33.5, 3.2, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillText('클라이언트(CT)', 134, 37);
+  ctx.fillText('Client (CT)', 147, 37);
 
   // Close
   ctx.strokeStyle = '#34B368';
@@ -676,19 +676,19 @@ export function renderAnimatedGenogramFrame(
   ctx.moveTo(12, 60);
   ctx.lineTo(36, 60);
   ctx.stroke();
-  ctx.fillText('친밀(이중선)', 42, 61);
+  ctx.fillText('Close (Double)', 42, 61);
 
   // Conflict
   ctx.strokeStyle = '#E04F45';
   ctx.beginPath();
-  ctx.moveTo(118, 58);
-  ctx.lineTo(122, 54);
-  ctx.lineTo(126, 62);
-  ctx.lineTo(130, 54);
-  ctx.lineTo(134, 62);
-  ctx.lineTo(138, 58);
+  ctx.moveTo(130, 58);
+  ctx.lineTo(134, 54);
+  ctx.lineTo(138, 62);
+  ctx.lineTo(142, 54);
+  ctx.lineTo(146, 62);
+  ctx.lineTo(150, 58);
   ctx.stroke();
-  ctx.fillText('갈등/긴장', 144, 61);
+  ctx.fillText('Conflict', 156, 61);
 
   // Distant
   ctx.strokeStyle = '#8D847A';
@@ -698,21 +698,21 @@ export function renderAnimatedGenogramFrame(
   ctx.lineTo(36, 79);
   ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillText('소원/원거리', 42, 82);
+  ctx.fillText('Distant', 42, 82);
 
   // Cutoff
   ctx.strokeStyle = '#6C4B4B';
   ctx.beginPath();
-  ctx.moveTo(118, 79);
-  ctx.lineTo(125, 79);
-  ctx.moveTo(125, 74);
-  ctx.lineTo(125, 84);
-  ctx.moveTo(131, 74);
-  ctx.lineTo(131, 84);
-  ctx.moveTo(131, 79);
-  ctx.lineTo(138, 79);
+  ctx.moveTo(130, 79);
+  ctx.lineTo(137, 79);
+  ctx.moveTo(137, 74);
+  ctx.lineTo(137, 84);
+  ctx.moveTo(143, 74);
+  ctx.lineTo(143, 84);
+  ctx.moveTo(143, 79);
+  ctx.lineTo(150, 79);
   ctx.stroke();
-  ctx.fillText('단절', 144, 82);
+  ctx.fillText('Cutoff', 156, 82);
 
   // Household
   drawRoundedRect(ctx, 12, 92, 24, 10, 4);
@@ -723,8 +723,8 @@ export function renderAnimatedGenogramFrame(
   ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle = '#6D5C4B';
-  ctx.fillText('동거가구', 42, 100);
-  ctx.fillText('✕ 사망   / 별거   // 이혼', 118, 100);
+  ctx.fillText('Household', 42, 100);
+  ctx.fillText('✕ Deceased  / Sep.  // Div.', 112, 100);
   ctx.restore();
 }
 
@@ -997,7 +997,7 @@ export function buildInteractiveAnimatedHtml(
   caseData: CaseRecord,
   initialView: AppViewMode = 'genogram'
 ): string {
-  const title = escapeHtml(`🌿 마음숲 · ${caseData.title}`);
+  const title = escapeHtml(`🌿 Maum Forest · ${caseData.title}`);
   const payloadJson = safeJsonForScript({ caseData, initialView });
   return VIEWER_HTML_TEMPLATE
     .replace('__MAUM_EXPORT_TITLE__', () => title)

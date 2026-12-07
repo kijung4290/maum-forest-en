@@ -10,7 +10,7 @@ function hash2(x: number, y: number): number {
 }
 
 /**
- * Procedural tileable Paper Clay (지점토) bump texture:
+ * Procedural tileable Paper Clay bump texture:
  * combines soft hand-molded undulations, subtle thumb-press contours,
  * and fine fibrous paper-clay matte pulp grain.
  */
@@ -137,7 +137,7 @@ export interface ClayMaterialOptions {
 }
 
 /**
- * Create a tactile matte Paper Clay (지점토) Three.js material with soft powdery sheen
+ * Create a tactile matte Paper Clay Three.js material with soft powdery sheen
  * and subtle hand-molded surface micro-relief.
  */
 export function createPaperClayMaterial(

@@ -73,14 +73,14 @@ export function ViewerApp() {
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <h1 className="text-sm font-black tracking-tight text-[#3E2F20] truncate">
-                마음숲 · {caseData.title}
+                Maum Forest · {caseData.title}
               </h1>
               <span className="px-1.5 py-0.5 rounded-full bg-[#E9FBF0] text-[#2F844B] text-[10px] font-extrabold shrink-0">
-                인터랙티브 뷰어
+                Interactive Viewer
               </span>
             </div>
             <p className="text-[10.5px] font-semibold text-[#8C7A66] leading-none truncate">
-              사례번호 {caseData.caseNumber} · 담당 {caseData.workerName} · 기준일 {caseData.updatedAt}
+              Case #{caseData.caseNumber} · Worker: {caseData.workerName} · Updated {caseData.updatedAt}
             </p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export function ViewerApp() {
             }`}
           >
             <GitFork className="w-3.5 h-3.5 text-sky-600" />
-            표준 가계도
+            Standard Genogram
           </button>
           <button
             onClick={() => {
@@ -113,7 +113,7 @@ export function ViewerApp() {
             }`}
           >
             <Network className="w-3.5 h-3.5 text-amber-600" />
-            표준 생태도
+            Standard Ecomap
           </button>
           <button
             onClick={() => {
@@ -127,14 +127,14 @@ export function ViewerApp() {
             }`}
           >
             <Trees className="w-3.5 h-3.5" />
-            3D 움직이는 관계 마을 ✨
+            3D Clay Village ✨
           </button>
         </nav>
 
         <button
           onClick={() => setShowRightPanel((v) => !v)}
           className="p-2 rounded-xl hover:bg-[#FAF2E1] text-[#7D664E]"
-          title="사례 정보 패널 열기/닫기"
+          title="Toggle Case Details Panel"
         >
           <PanelRight className="w-4 h-4" />
         </button>
@@ -197,9 +197,9 @@ export function ViewerApp() {
         {showRightPanel && (
           <aside className="no-print w-80 shrink-0 h-full bg-[#FFFDF7] border-l-2 border-[#E6D7BD] overflow-y-auto p-4 space-y-4">
             <div className="bg-[#FAF4E8] p-3 rounded-xl border border-[#E8DBC2]">
-              <div className="text-xs font-extrabold text-[#5C4936] mb-1">📋 사례 요약</div>
+              <div className="text-xs font-extrabold text-[#5C4936] mb-1">📋 Case Summary</div>
               <p className="text-[11.5px] leading-relaxed text-[#65523E]">
-                {caseData.summary || '사례 요약 내용이 없습니다.'}
+                {caseData.summary || 'No case summary entered.'}
               </p>
             </div>
 
@@ -226,9 +226,9 @@ export function ViewerApp() {
                     </div>
                     <div className="text-[11px] font-semibold text-[#53785C]">
                       {selectedPerson.role}
-                      {selectedPerson.age !== undefined ? ` · ${selectedPerson.age}세` : ''}
-                      {selectedPerson.livesInHousehold ? ' · 동거가구' : ''}
-                      {selectedPerson.isDeceased ? ' · 고인' : ''}
+                      {selectedPerson.age !== undefined ? ` · Age ${selectedPerson.age}` : ''}
+                      {selectedPerson.livesInHousehold ? ' · Household' : ''}
+                      {selectedPerson.isDeceased ? ' · Deceased' : ''}
                     </div>
                   </div>
                 </div>
@@ -242,7 +242,7 @@ export function ViewerApp() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-1 text-[11px] font-extrabold text-[#3B6B47]">
                     <Heart className="w-3 h-3 text-ac-coral" />
-                    연결된 정서적 관계
+                    Emotional Relationships
                   </div>
                   {caseData.emotionalLinks
                     .filter((l) => l.sourceId === selectedPerson.id || l.targetId === selectedPerson.id)
@@ -297,8 +297,8 @@ export function ViewerApp() {
                     >
                       <span className="font-bold">
                         {l.targetType === 'family'
-                          ? '가족 전체'
-                          : caseData.people.find((p) => p.id === l.personId)?.name || '인물'}
+                          ? 'Whole Family'
+                          : caseData.people.find((p) => p.id === l.personId)?.name || 'Person'}
                       </span>
                       <span className="font-bold" style={{ color: ECO_RELATION_META[l.relationType].color }}>
                         {ENERGY_FLOW_META[l.energyFlow].arrow} {l.label || ECO_RELATION_META[l.relationType].label.split('·')[0]}
@@ -312,7 +312,7 @@ export function ViewerApp() {
             <div>
               <div className="flex items-center gap-1.5 text-xs font-extrabold text-ac-ink mb-2">
                 <User className="w-3.5 h-3.5 text-ac-leaf" />
-                가족 구성원 ({caseData.people.length}명)
+                Family Members ({caseData.people.length})
               </div>
               <div className="space-y-1.5">
                 {caseData.people.map((p) => {
@@ -357,7 +357,7 @@ export function ViewerApp() {
               <div>
                 <div className="flex items-center gap-1.5 text-xs font-extrabold text-ac-ink mb-2">
                   <Building2 className="w-3.5 h-3.5 text-amber-600" />
-                  외부 자원 체계 ({caseData.ecoSystems.length}곳)
+                  External Systems ({caseData.ecoSystems.length})
                 </div>
                 <div className="space-y-1.5">
                   {caseData.ecoSystems.map((sys) => {
